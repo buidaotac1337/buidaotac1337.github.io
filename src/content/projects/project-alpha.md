@@ -6,7 +6,7 @@ kind: TOOL
 stack: [Python, CLI]
 year: 2026
 featured: true
-order: 1
+order: 2
 private: false
 repo: https://github.com/
 ---
