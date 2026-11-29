@@ -1,0 +1,25 @@
+---
+// "On this page" list built from the note's h2/h3 headings.
+import Label from '@/components/ui/Label.astro';
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+const items = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+{items.length > 1 && (
+  <nav aria-label="On this page">
+    <Label as="p">On this page</Label>
+    <ol class="mt-2 space-y-1.5 text-[13px] leading-snug">
+      {items.map((h) => (
+        <li class:list={[h.depth === 3 && 'pl-3']}>
+          <a href={`#${h.slug}`} class="text-muted hover:text-ink">
+            {h.text}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}

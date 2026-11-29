@@ -3,11 +3,11 @@
 export interface NavItem {
   label: string;
   href: string;
-  requires?: 'writing';
+  requires?: 'notes';
 }
 
 export const NAV: NavItem[] = [
   { label: 'Projects', href: '/projects/' },
   { label: 'Publications', href: '/publications/' },
-  { label: 'Writing', href: '/writing/', requires: 'writing' },
+  { label: 'Notes', href: '/notes/', requires: 'notes' },
 ];

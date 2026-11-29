@@ -1,0 +1,33 @@
+---
+// Tag links, e.g. "#security 3". `current` marks the tag whose page you are on.
+import { tagHref } from '@/lib/content';
+
+interface Props {
+  tags: { tag: string; count?: number }[];
+  current?: string;
+  label?: string;
+}
+const { tags, current, label = 'Tags' } = Astro.props;
+---
+
+{tags.length > 0 && (
+  <ul class="flex flex-wrap gap-2" aria-label={label}>
+    {tags.map(({ tag, count }) => (
+      <li>
+        <a
+          href={tagHref(tag)}
+          aria-current={tag === current ? 'page' : undefined}
+          class:list={[
+            'inline-flex items-center gap-1.5 border px-2 py-0.5 font-mono text-xs transition-colors',
+            tag === current
+              ? 'border-ink bg-ink text-paper'
+              : 'border-line text-muted hover:border-ink hover:text-ink',
+          ]}
+        >
+          #{tag}
+          {count !== undefined && <span class="text-dim">{count}</span>}
+        </a>
+      </li>
+    ))}
+  </ul>
+)}

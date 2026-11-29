@@ -1,9 +1,9 @@
 ---
 import { NAV } from '@/config/nav';
 import { SITE } from '@/config/site';
-import { getPosts } from '@/lib/content';
+import { getNotes } from '@/lib/content';
 
-const available = { writing: (await getPosts()).length > 0 };
+const available = { notes: (await getNotes()).length > 0 };
 const links = NAV.filter((l) => !l.requires || available[l.requires]);
 const path = Astro.url.pathname;
 const isActive = (href: string) => path.startsWith(href);

@@ -5,21 +5,21 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/components/home/Hero.astro';
 import ProjectsSection from '@/components/home/ProjectsSection.astro';
 import PublicationsSection from '@/components/home/PublicationsSection.astro';
-import WritingSection from '@/components/home/WritingSection.astro';
+import NotesSection from '@/components/home/NotesSection.astro';
 import ContactSection from '@/components/home/ContactSection.astro';
-import { getFeaturedProjects, getPosts, getPublications } from '@/lib/content';
+import { getFeaturedProjects, getNotes, getPublications } from '@/lib/content';
 
-const [projects, publications, posts] = await Promise.all([
+const [projects, publications, notes] = await Promise.all([
   getFeaturedProjects(),
   getPublications(),
-  getPosts(),
+  getNotes(),
 ]);
 
 // Each entry: a section component, its props, and whether there is anything to show.
 const sections = [
   { Section: ProjectsSection, props: { projects }, show: projects.length > 0 },
   { Section: PublicationsSection, props: { publications }, show: publications.length > 0 },
-  { Section: WritingSection, props: { posts: posts.slice(0, 3) }, show: posts.length > 0 },
+  { Section: NotesSection, props: { notes: notes.slice(0, 3) }, show: notes.length > 0 },
   { Section: ContactSection, props: {}, show: true },
 ].filter((s) => s.show);
 ---

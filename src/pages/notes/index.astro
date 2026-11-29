@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import TextLink from '@/components/ui/TextLink.astro';
+import NoteList from '@/components/notes/NoteList.astro';
+import TagList from '@/components/notes/TagList.astro';
+import { getNotes, getTags } from '@/lib/content';
+
+const notes = await getNotes();
+const tags = getTags(notes);
+---
+
+<BaseLayout title="Notes" description="Notes on what I learn and build.">
+  <PageHeader
+    title="Notes"
+    meta={`${notes.length} notes`}
+    lead="Things I learn and want to share. Some notes are in English, some in Vietnamese."
+  >
+    <div class="mt-5 flex flex-wrap items-center justify-between gap-4">
+      <TagList tags={tags} />
+      <TextLink href="/notes/rss.xml" class="font-mono text-xs">
+        RSS
+      </TextLink>
+    </div>
+  </PageHeader>
+
+  {notes.length === 0 ? (
+    <p class="text-muted">No notes published yet.</p>
+  ) : (
+    <NoteList notes={notes} />
+  )}
+</BaseLayout>

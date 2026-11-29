@@ -1,0 +1,35 @@
+---
+// Every part of the series this note belongs to, with the current one marked.
+import Label from '@/components/ui/Label.astro';
+import { noteHref, type Note } from '@/lib/content';
+
+interface Props {
+  current: Note;
+  parts: Note[];
+}
+const { current, parts } = Astro.props;
+---
+
+{parts.length > 1 && (
+  <nav aria-label="Series">
+    <Label as="p">Series · {current.data.series?.name}</Label>
+    <ol class="mt-2 space-y-1.5 text-[13px] leading-snug">
+      {parts.map((p) => (
+        <li class="flex gap-2">
+          <span class="font-mono text-[11px] leading-5 text-dim tabular-nums">
+            {String(p.data.series?.part).padStart(2, '0')}
+          </span>
+          {p.id === current.id ? (
+            <span aria-current="page" class="font-semibold text-ink">
+              {p.data.title}
+            </span>
+          ) : (
+            <a href={noteHref(p)} class="text-muted hover:text-ink">
+              {p.data.title}
+            </a>
+          )}
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}

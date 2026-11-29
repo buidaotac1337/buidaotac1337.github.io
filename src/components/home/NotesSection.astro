@@ -1,0 +1,20 @@
+---
+import SectionFrame from '@/components/ui/SectionFrame.astro';
+import NoteList from '@/components/notes/NoteList.astro';
+import type { Note } from '@/lib/content';
+
+interface Props {
+  index: number;
+  notes: Note[];
+}
+const { index, notes } = Astro.props;
+---
+
+<SectionFrame
+  index={index}
+  id="notes"
+  title="Latest notes"
+  action={{ label: 'All notes', href: '/notes/' }}
+>
+  <NoteList notes={notes} variant="compact" />
+</SectionFrame>

@@ -1,0 +1,32 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import Breadcrumb from '@/components/ui/Breadcrumb.astro';
+import NoteList from '@/components/notes/NoteList.astro';
+import TagList from '@/components/notes/TagList.astro';
+import { getNotes, getTags } from '@/lib/content';
+
+export const getStaticPaths = (async () => {
+  const notes = await getNotes();
+  const tags = getTags(notes);
+  return tags.map(({ tag }) => ({
+    params: { tag },
+    props: { tag, tags, notes: notes.filter((n) => n.data.tags.includes(tag)) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { tag, tags, notes } = Astro.props;
+---
+
+<BaseLayout title={`#${tag}`} description={`Notes tagged ${tag}.`}>
+  <div class="pt-6 sm:pt-10">
+    <Breadcrumb items={[{ label: 'Notes', href: '/notes/' }, { label: `#${tag}` }]} />
+  </div>
+  <PageHeader title={`#${tag}`} meta={`${notes.length} notes`}>
+    <div class="mt-5">
+      <TagList tags={tags} current={tag} />
+    </div>
+  </PageHeader>
+  <NoteList notes={notes} />
+</BaseLayout>

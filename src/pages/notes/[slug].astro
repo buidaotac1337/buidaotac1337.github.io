@@ -1,0 +1,64 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+import Badge from '@/components/ui/Badge.astro';
+import TextLink from '@/components/ui/TextLink.astro';
+import TagList from '@/components/notes/TagList.astro';
+import TableOfContents from '@/components/notes/TableOfContents.astro';
+import SeriesNav from '@/components/notes/SeriesNav.astro';
+import { formatDate } from '@/lib/format';
+import { getNotes, getSeries, getTranslations, noteHref, readingMinutes } from '@/lib/content';
+
+export const getStaticPaths = (async () => {
+  const notes = await getNotes();
+  return notes.map((note) => ({ params: { slug: note.id }, props: { note, notes } }));
+}) satisfies GetStaticPaths;
+
+const { note, notes } = Astro.props;
+const d = note.data;
+const { Content, headings } = await render(note);
+const series = getSeries(note, notes);
+const translations = getTranslations(note, notes);
+const readIn = { en: 'Read in English', vi: 'Đọc bằng tiếng Việt' } as const;
+const hasAside = headings.some((h) => h.depth === 2) || series.length > 1;
+---
+
+<ArticleLayout
+  title={d.title}
+  lead={d.description}
+  lang={d.lang}
+  parent={{ label: 'Notes', href: '/notes/' }}
+>
+  <Fragment slot="meta">
+    <time datetime={d.date.toISOString()} class="font-mono text-xs text-dim">
+      {formatDate(d.date)}
+    </time>
+    {d.updated && (
+      <span class="font-mono text-xs text-dim">
+        updated <time datetime={d.updated.toISOString()}>{formatDate(d.updated)}</time>
+      </span>
+    )}
+    <span class="font-mono text-xs text-dim">{readingMinutes(note)} min read</span>
+    <Badge>{d.lang.toUpperCase()}</Badge>
+    {d.draft && <Badge>draft</Badge>}
+    {translations.map((t) => (
+      <TextLink href={noteHref(t)} class="text-xs">
+        <span lang={t.data.lang}>{readIn[t.data.lang]}</span>
+      </TextLink>
+    ))}
+  </Fragment>
+
+  <Content />
+
+  {d.tags.length > 0 && (
+    <TagList slot="footer" tags={d.tags.map((tag) => ({ tag }))} label="Tags of this note" />
+  )}
+
+  {hasAside && (
+    <aside slot="aside" class="h-fit space-y-6 border-l border-line pl-5 lg:sticky lg:top-6">
+      <SeriesNav current={note} parts={series} />
+      <TableOfContents headings={headings} />
+    </aside>
+  )}
+</ArticleLayout>

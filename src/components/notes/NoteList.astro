@@ -1,0 +1,59 @@
+---
+// Note list. `compact` is the home-page variant: title left, date right.
+import Badge from '@/components/ui/Badge.astro';
+import { formatDate } from '@/lib/format';
+import { noteHref, readingMinutes, type Note } from '@/lib/content';
+
+interface Props {
+  notes: Note[];
+  variant?: 'compact' | 'full';
+}
+const { notes, variant = 'full' } = Astro.props;
+const compact = variant === 'compact';
+---
+
+<ul class="divide-y divide-line border-y border-line">
+  {notes.map((n) => (
+    <li>
+      <a
+        href={noteHref(n)}
+        class:list={[
+          'group',
+          compact
+            ? 'flex items-baseline justify-between gap-4 py-3'
+            : 'grid gap-1 py-4 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-6',
+        ]}
+      >
+        <time
+          datetime={n.data.date.toISOString()}
+          class:list={['font-mono text-xs text-dim', compact ? 'order-last shrink-0' : 'leading-6']}
+        >
+          {formatDate(n.data.date)}
+        </time>
+        <span lang={n.data.lang}>
+          <span class="font-semibold group-hover:underline group-hover:underline-offset-4">
+            {n.data.title}
+          </span>
+          <span class="ml-2 inline-flex gap-1 align-[2px]">
+            <Badge>{n.data.lang.toUpperCase()}</Badge>
+            {n.data.draft && <Badge>draft</Badge>}
+          </span>
+          {!compact && (
+            <>
+              <span class="mt-0.5 block text-sm text-muted">{n.data.description}</span>
+              <span class="mt-1.5 block font-mono text-[11px] text-dim">
+                {[
+                  `${readingMinutes(n)} min read`,
+                  n.data.series && `${n.data.series.name} · part ${n.data.series.part}`,
+                  ...n.data.tags.map((t) => `#${t}`),
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </span>
+            </>
+          )}
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>

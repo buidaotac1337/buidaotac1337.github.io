@@ -19,20 +19,20 @@ Personal portfolio built with [Astro](https://astro.build) and Tailwind CSS v4, 
 ```
 src/
   config/          site.ts (identity, contact, SEO), nav.ts (menu)
-  content/         Markdown data only: projects/, publications/, writing/
+  content/         Markdown data only: projects/, publications/, notes/
   content.config.ts  collection definitions
   schemas/         Zod schema per collection
   lib/
-    content/       queries per collection (getProjects, getPosts…)
+    content/       queries per collection (getProjects, getNotes, getTags…)
     status.ts      project status → colour classes
     format.ts      formatDate, pad2
   components/
-    ui/            primitives: Button, Chip, TextLink, Label, Rule, Breadcrumb, SectionFrame, PageHeader
+    ui/            primitives: Button, Chip, Badge, TextLink, Label, Rule, Breadcrumb, SectionFrame, PageHeader
     layout/        Header, Footer, Seo
     home/          Hero and one component per home-page section
     projects/      ProjectCard, ProjectGrid, ProjectFacts, StatusDot, StatusLegend
     publications/  PublicationItem
-    writing/       PostList, DraftBadge
+    notes/         NoteList, TagList, TableOfContents, SeriesNav
   layouts/         BaseLayout (every page), ArticleLayout (detail pages)
   pages/           routes: fetch data, compose components, little markup
   styles/          global.css (entry) → tokens.css, base.css, prose.css
@@ -45,14 +45,32 @@ Imports use the `@/` alias for `src/`, e.g. `import Chip from '@/components/ui/C
 | I want to…                           | Edit                                                                                                                                                                |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Change name, intro, contact          | `src/config/site.ts`                                                                                                                                                |
-| Add a project / paper / post         | New `.md` file in `src/content/<collection>/`                                                                                                                       |
+| Add a project / paper / note         | New `.md` file in `src/content/<collection>/`                                                                                                                       |
 | Add a field to projects              | `src/schemas/project.ts`, then use it in `components/projects/`                                                                                                     |
 | Add, remove or reorder home sections | `sections` array in `src/pages/index.astro`                                                                                                                         |
 | Add a menu item                      | `src/config/nav.ts`                                                                                                                                                 |
 | Change a colour or font              | `src/styles/tokens.css`                                                                                                                                             |
 | Add a new collection                 | schema in `src/schemas/`, register in `src/content.config.ts`, queries in `src/lib/content/`, components in `src/components/<name>/`, routes in `src/pages/<name>/` |
 
-Projects take `status: shipped | in-progress | research`, which sets the 4px colour bar. `private: true` hides the source link. Posts with `draft: true` appear in `npm run dev` only; the Writing menu item appears once one post is published.
+Projects take `status: shipped | in-progress | research`, which sets the 4px colour bar. `private: true` hides the source link.
+
+### Notes
+
+Notes live in `src/content/notes/*.md` (or `.mdx`) and are served at `/notes/<file-name>/`. Frontmatter:
+
+| Field            | Required | Meaning                                                                    |
+| ---------------- | -------- | -------------------------------------------------------------------------- |
+| `title`          | yes      | Title                                                                      |
+| `description`    | yes      | One-line summary, used as the lead and in lists, SEO and RSS               |
+| `date`           | yes      | Publication date, `YYYY-MM-DD`                                             |
+| `updated`        | no       | Last meaningful revision                                                   |
+| `tags`           | no       | kebab-case, e.g. `[web-security, sql]`; each tag gets `/notes/tags/<tag>/` |
+| `lang`           | no       | `en` (default) or `vi`; sets the page's `lang` and the EN/VI badge         |
+| `translationKey` | no       | Same value on two notes = translations of each other, linked both ways     |
+| `series`         | no       | `{ name: My series, part: 1 }`; parts are listed in the sidebar            |
+| `draft`          | no       | `true` = visible in `npm run dev` only                                     |
+
+Headings (`##`, `###`) become the "On this page" table of contents. Reading time is computed. The Notes menu item and the home-page section appear once one note is published. RSS: `/notes/rss.xml`.
 
 ## Theme rules
 
