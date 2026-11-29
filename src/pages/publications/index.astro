@@ -1,28 +1,31 @@
 ---
 import { render } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import PageHeader from '../../components/PageHeader.astro';
-import PublicationItem from '../../components/PublicationItem.astro';
-import { getPublications } from '../../lib/content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import PublicationItem from '@/components/publications/PublicationItem.astro';
+import { getPublications } from '@/lib/content';
 
 const pubs = await Promise.all(
   (await getPublications()).map(async (pub) => ({ pub, Content: (await render(pub)).Content })),
 );
 ---
 
-<Base title="Publications" description="Papers and posters.">
+<BaseLayout title="Publications" description="Papers and posters.">
   <PageHeader title="Publications" meta={`${pubs.length} items`} />
 
   <div class="divide-y divide-line border-y border-line">
-    {
-      pubs.map(({ pub, Content }) => (
-        <div class="py-6">
+    {pubs.map(({ pub, Content }) => (
+      <div class="py-6">
+        {pub.body?.trim() ? (
+          <PublicationItem pub={pub}>
+            <div class="prose text-[14px] text-muted">
+              <Content />
+            </div>
+          </PublicationItem>
+        ) : (
           <PublicationItem pub={pub} />
-          <div class="prose mt-3 text-[14px] text-muted sm:ml-[9.75rem]">
-            <Content />
-          </div>
-        </div>
-      ))
-    }
+        )}
+      </div>
+    ))}
   </div>
-</Base>
+</BaseLayout>

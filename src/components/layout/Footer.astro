@@ -1,0 +1,20 @@
+---
+import { SITE } from '@/config/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="flex flex-col gap-2 border-t border-ink py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+  <span>
+    © {year} {SITE.name} · {SITE.location}
+  </span>
+  <span class="flex gap-4">
+    {SITE.contact.map((c) => (
+      <a href={c.href} class="hover:text-ink">
+        {c.label}
+      </a>
+    ))}
+    <a href="/sitemap-index.xml" class="hover:text-ink">
+      Sitemap
+    </a>
+  </span>
+</footer>

@@ -1,36 +1,17 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PageHeader from '../../components/PageHeader.astro';
-import { formatDate, getPublishedPosts } from '../../lib/content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import PostList from '@/components/writing/PostList.astro';
+import { getPosts } from '@/lib/content';
 
-const posts = await getPublishedPosts();
+const posts = await getPosts();
 ---
 
-<Base title="Writing" description="Notes, write-ups and CTF solutions.">
+<BaseLayout title="Writing" description="Notes, write-ups and CTF solutions.">
   <PageHeader title="Writing" meta={`${posts.length} posts`} />
-
-  {
-    posts.length === 0 ? (
-      <p class="text-muted">No posts published yet.</p>
-    ) : (
-      <ul class="divide-y divide-line border-y border-line">
-        {posts.map((p) => (
-          <li>
-            <a href={`/writing/${p.id}/`} class="group grid gap-1 py-4 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-6">
-              <time datetime={p.data.date.toISOString()} class="font-mono text-xs leading-6 text-dim">
-                {formatDate(p.data.date)}
-              </time>
-              <span>
-                <span class="font-semibold group-hover:underline group-hover:underline-offset-4">
-                  {p.data.title}
-                </span>
-                {p.data.draft && <span class="ml-2 border border-line px-1 font-mono text-[11px] text-dim">draft</span>}
-                <span class="mt-0.5 block text-sm text-muted">{p.data.description}</span>
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    )
-  }
-</Base>
+  {posts.length === 0 ? (
+    <p class="text-muted">No posts published yet.</p>
+  ) : (
+    <PostList posts={posts} />
+  )}
+</BaseLayout>

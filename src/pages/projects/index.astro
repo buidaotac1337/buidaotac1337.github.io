@@ -1,23 +1,17 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PageHeader from '../../components/PageHeader.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
-import StatusLegend from '../../components/StatusLegend.astro';
-import { getProjects } from '../../lib/content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import ProjectGrid from '@/components/projects/ProjectGrid.astro';
+import { getProjects } from '@/lib/content';
 
 const projects = await getProjects();
 ---
 
-<Base title="Projects" description="Everything I have built or am building.">
+<BaseLayout title="Projects" description="Everything I have built or am building.">
   <PageHeader
     title="Projects"
     meta={`${projects.length} items`}
     lead="Tools, research prototypes and coursework. Private repositories have a write-up but no source link."
-  >
-    <div class="mt-5"><StatusLegend /></div>
-  </PageHeader>
-
-  <div class="grid gap-3 sm:grid-cols-2">
-    {projects.map((p) => <ProjectCard project={p} />)}
-  </div>
-</Base>
+  />
+  <ProjectGrid projects={projects} legend="above" />
+</BaseLayout>

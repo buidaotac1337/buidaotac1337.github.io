@@ -1,0 +1,43 @@
+---
+// Post list. `compact` is the home-page variant: title left, date right.
+import DraftBadge from './DraftBadge.astro';
+import { formatDate } from '@/lib/format';
+import { postHref, type Post } from '@/lib/content';
+
+interface Props {
+  posts: Post[];
+  variant?: 'compact' | 'full';
+}
+const { posts, variant = 'full' } = Astro.props;
+const compact = variant === 'compact';
+---
+
+<ul class="divide-y divide-line border-y border-line">
+  {posts.map((p) => (
+    <li>
+      <a
+        href={postHref(p)}
+        class:list={[
+          'group',
+          compact
+            ? 'flex items-baseline justify-between gap-4 py-3'
+            : 'grid gap-1 py-4 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-6',
+        ]}
+      >
+        <time
+          datetime={p.data.date.toISOString()}
+          class:list={['font-mono text-xs text-dim', compact ? 'order-last shrink-0' : 'leading-6']}
+        >
+          {formatDate(p.data.date)}
+        </time>
+        <span>
+          <span class="font-semibold group-hover:underline group-hover:underline-offset-4">
+            {p.data.title}
+          </span>
+          {p.data.draft && <DraftBadge />}
+          {!compact && <span class="mt-0.5 block text-sm text-muted">{p.data.description}</span>}
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>

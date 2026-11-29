@@ -1,0 +1,42 @@
+---
+// Sidebar on a project page: stack, source, demo.
+import Label from '@/components/ui/Label.astro';
+import TextLink from '@/components/ui/TextLink.astro';
+import { STATUS } from '@/lib/status';
+import type { Project } from '@/lib/content';
+
+interface Props {
+  project: Project;
+}
+const d = Astro.props.project.data;
+const repo = d.private ? undefined : d.repo;
+---
+
+<aside
+  class:list={['h-fit border-l-4 bg-panel p-5 text-sm lg:sticky lg:top-6', STATUS[d.status].bar]}
+>
+  <dl class="space-y-4">
+    <div>
+      <Label as="dt">Stack</Label>
+      <dd class="mt-1">{d.stack.join(', ')}</dd>
+    </div>
+    <div>
+      <Label as="dt">Source</Label>
+      <dd class="mt-1">
+        {repo ? (
+          <TextLink href={repo}>Repository</TextLink>
+        ) : (
+          <span class="text-muted">Private</span>
+        )}
+      </dd>
+    </div>
+    {d.demo && (
+      <div>
+        <Label as="dt">Demo</Label>
+        <dd class="mt-1">
+          <TextLink href={d.demo}>Open demo</TextLink>
+        </dd>
+      </div>
+    )}
+  </dl>
+</aside>

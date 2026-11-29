@@ -1,0 +1,9 @@
+---
+// The 2px ink rule under page titles.
+interface Props {
+  class?: string;
+}
+const { class: className = 'mt-5' } = Astro.props;
+---
+
+<div class:list={['h-0.5 bg-ink', className]} aria-hidden="true"></div>

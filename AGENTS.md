@@ -1,3 +1,16 @@
+## Project conventions
+
+Read `README.md` first: it maps every kind of change to the file that owns it.
+
+- Content lives only in `src/content/` and `src/config/`. Never hard-code personal data in components.
+- Keep all content dummy unless the owner provides real data. Do not pull data from their GitHub account or files into the site.
+- Pages fetch data through `src/lib/content/` and compose components; keep markup in components.
+- Put a component in the folder of its domain (`projects/`, `writing/`…); only domain-free pieces go in `ui/`.
+- Colours and fonts come from `src/styles/tokens.css`. One accent colour (blue) for links, monogram and thesis; status colours only as 4px bars and legend squares. Square corners, no shadows, no gradients, light theme only.
+- Links use `TextLink`, metadata captions use `Label`, black labels use `Chip`.
+- Import with the `@/` alias, not `../`.
+- Run `npm run verify` before committing; CI runs the same command and blocks the deploy on failure.
+
 ## Development
 
 When starting the dev server, use background mode:

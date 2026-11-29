@@ -1,0 +1,20 @@
+---
+import SectionFrame from '@/components/ui/SectionFrame.astro';
+import ProjectGrid from '@/components/projects/ProjectGrid.astro';
+import type { Project } from '@/lib/content';
+
+interface Props {
+  index: number;
+  projects: Project[];
+}
+const { index, projects } = Astro.props;
+---
+
+<SectionFrame
+  index={index}
+  id="projects"
+  title="Selected projects"
+  action={{ label: 'All projects', href: '/projects/' }}
+>
+  <ProjectGrid projects={projects} />
+</SectionFrame>

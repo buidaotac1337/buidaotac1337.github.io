@@ -1,0 +1,12 @@
+---
+// Small mono caption used for metadata keys (STACK, SOURCE, GITHUB…).
+interface Props {
+  as?: 'span' | 'dt' | 'p';
+  class?: string;
+}
+const { as: Tag = 'span', class: className } = Astro.props;
+---
+
+<Tag class:list={['block font-mono text-[11px] tracking-wide text-dim uppercase', className]}>
+  <slot />
+</Tag>

@@ -1,0 +1,13 @@
+---
+import { STATUS, type Status } from '@/lib/status';
+
+interface Props {
+  status: Status;
+}
+const s = STATUS[Astro.props.status];
+---
+
+<span class="flex items-center gap-1.5 text-xs text-muted">
+  <span class:list={['inline-block size-2', s.dot]} aria-hidden="true"></span>
+  {s.label}
+</span>

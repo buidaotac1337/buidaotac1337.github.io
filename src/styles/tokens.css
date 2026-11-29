@@ -1,0 +1,27 @@
+/*
+  Design tokens (poster theme). The only place colours and fonts are defined.
+
+  Colour carries meaning, never decoration:
+  - ink / paper / greys do all the structural work
+  - accent (blue) is reserved for the monogram, the thesis line and links
+  - ok / warn / info appear only as 4px status bars and legend squares
+*/
+@theme {
+  --color-ink: #0a0a0a;
+  --color-paper: #ffffff;
+  --color-panel: #f4f4f5;
+  --color-panel-hover: #ebebed;
+  --color-line: #d4d4d8;
+  --color-muted: #52525b;
+  --color-dim: #a1a1aa;
+  --color-accent: #1d4ed8;
+  --color-ok: #2f7d57;
+  --color-warn: #c08a2e;
+  --color-info: #6d4fc2;
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
+
+  /* Square corners everywhere. */
+  --radius-*: initial;
+}

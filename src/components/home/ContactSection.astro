@@ -1,0 +1,21 @@
+---
+import SectionFrame from '@/components/ui/SectionFrame.astro';
+import Label from '@/components/ui/Label.astro';
+import { SITE } from '@/config/site';
+
+interface Props {
+  index: number;
+}
+const { index } = Astro.props;
+---
+
+<SectionFrame index={index} id="contact" title="Contact">
+  <div class="grid gap-3 sm:grid-cols-3">
+    {SITE.contact.map((c) => (
+      <a href={c.href} class="group block bg-panel p-4 transition-colors hover:bg-panel-hover">
+        <Label>{c.label}</Label>
+        <span class="mt-1 block font-semibold break-all group-hover:text-accent">{c.value}</span>
+      </a>
+    ))}
+  </div>
+</SectionFrame>

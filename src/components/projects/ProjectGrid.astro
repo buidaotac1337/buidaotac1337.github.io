@@ -1,0 +1,27 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import StatusLegend from './StatusLegend.astro';
+import type { Project } from '@/lib/content';
+
+interface Props {
+  projects: Project[];
+  legend?: 'above' | 'below' | 'none';
+}
+const { projects, legend = 'below' } = Astro.props;
+---
+
+{legend === 'above' && (
+  <div class="mb-5">
+    <StatusLegend />
+  </div>
+)}
+<div class="grid gap-3 sm:grid-cols-2">
+  {projects.map((p) => (
+    <ProjectCard project={p} />
+  ))}
+</div>
+{legend === 'below' && (
+  <div class="mt-4">
+    <StatusLegend />
+  </div>
+)}

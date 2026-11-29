@@ -1,36 +1,66 @@
 # buidaotac1337.github.io
 
-Personal portfolio built with [Astro](https://astro.build) and Tailwind CSS v4, deployed to GitHub Pages by GitHub Actions.
+Personal portfolio built with [Astro](https://astro.build) and Tailwind CSS v4, deployed to GitHub Pages by GitHub Actions. All content is currently dummy data.
 
 ## Commands
 
-| Command           | Action                                  |
-| ----------------- | --------------------------------------- |
-| `npm install`     | Install dependencies                    |
-| `npm run dev`     | Dev server at `http://localhost:4321`   |
-| `npm run build`   | Build the static site into `./dist/`    |
-| `npm run preview` | Serve the built site locally            |
+| Command           | Action                                                   |
+| ----------------- | -------------------------------------------------------- |
+| `npm install`     | Install dependencies (Node 26, see `.nvmrc`)             |
+| `npm run dev`     | Dev server at `http://localhost:4321`                    |
+| `npm run build`   | Build the static site into `./dist/`                     |
+| `npm run preview` | Serve the built site locally                             |
+| `npm run check`   | Type-check `.astro`/`.ts` files and content schemas      |
+| `npm run format`  | Format everything with Prettier (sorts Tailwind classes) |
+| `npm run verify`  | Format check + type check + build: what CI runs          |
 
-## Editing content
+## Structure
 
-| What                       | Where                                   |
-| -------------------------- | --------------------------------------- |
-| Name, role, intro, contact | `src/site.ts`                           |
-| Projects                   | `src/content/projects/*.md`             |
-| Publications               | `src/content/publications/*.md`         |
-| Posts                      | `src/content/writing/*.md` (or `.mdx`)  |
-| Theme tokens               | `src/styles/global.css` (`@theme`)      |
+```
+src/
+  config/          site.ts (identity, contact, SEO), nav.ts (menu)
+  content/         Markdown data only: projects/, publications/, writing/
+  content.config.ts  collection definitions
+  schemas/         Zod schema per collection
+  lib/
+    content/       queries per collection (getProjects, getPosts…)
+    status.ts      project status → colour classes
+    format.ts      formatDate, pad2
+  components/
+    ui/            primitives: Button, Chip, TextLink, Label, Rule, SectionFrame, PageHeader
+    layout/        Header, Footer, Seo
+    home/          Hero and one component per home-page section
+    projects/      ProjectCard, ProjectGrid, ProjectFacts, StatusDot, StatusLegend
+    publications/  PublicationItem
+    writing/       PostList, DraftBadge
+  layouts/         BaseLayout (every page), ArticleLayout (detail pages)
+  pages/           routes: fetch data, compose components, little markup
+  styles/          global.css (entry) → tokens.css, base.css, prose.css
+```
 
-Search for `TODO` to find every placeholder.
+Imports use the `@/` alias for `src/`, e.g. `import Chip from '@/components/ui/Chip.astro'`.
 
-Projects take `status: shipped | in-progress | research`, which sets the 4px colour bar. Set `private: true` for private repositories: the write-up is shown, the source link is not. Posts with `draft: true` appear in `npm run dev` only.
+## Common changes
+
+| I want to…                           | Edit                                                                                                                                                                |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Change name, intro, contact          | `src/config/site.ts`                                                                                                                                                |
+| Add a project / paper / post         | New `.md` file in `src/content/<collection>/`                                                                                                                       |
+| Add a field to projects              | `src/schemas/project.ts`, then use it in `components/projects/`                                                                                                     |
+| Add, remove or reorder home sections | `sections` array in `src/pages/index.astro`                                                                                                                         |
+| Add a menu item                      | `src/config/nav.ts`                                                                                                                                                 |
+| Change a colour or font              | `src/styles/tokens.css`                                                                                                                                             |
+| Add a new collection                 | schema in `src/schemas/`, register in `src/content.config.ts`, queries in `src/lib/content/`, components in `src/components/<name>/`, routes in `src/pages/<name>/` |
+
+Projects take `status: shipped | in-progress | research`, which sets the 4px colour bar. `private: true` hides the source link. Posts with `draft: true` appear in `npm run dev` only; the Writing menu item appears once one post is published.
 
 ## Theme rules
 
-- Square corners, 1px ink frames, grey panels.
-- One accent colour (blue): the monogram, the thesis line and links.
-- Status colours (green, ochre, purple) appear only as 4px bars and legend squares.
+- Light theme only. Square corners, 1px ink frames, grey panels.
+- One accent colour (blue): the monogram, the thesis line and links (`TextLink`).
+- Status colours (green, ochre, purple) appear only as 4px bars and legend squares, never as text or fills.
+- No raw hex values or one-off colours in components: use the tokens.
 
 ## Deploy
 
-Every push to `main` runs `.github/workflows/deploy.yml`, which builds with `withastro/action` and publishes with `actions/deploy-pages`. In the repository settings, Pages → Source must be set to **GitHub Actions**.
+Every push to `main` runs `.github/workflows/deploy.yml`: `npm run verify` (format, types, schemas, build), then `actions/deploy-pages`. A failing check stops the deploy.

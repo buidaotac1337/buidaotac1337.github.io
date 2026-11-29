@@ -1,0 +1,42 @@
+---
+// Shared frame for detail pages (a project, a post):
+// back link → meta row → title → rule → lead → prose body (+ optional sidebar).
+//
+// Slots: `meta` (chips, status, date), default (body), `aside` (sidebar).
+import BaseLayout from './BaseLayout.astro';
+import Rule from '@/components/ui/Rule.astro';
+
+interface Props {
+  title: string;
+  lead?: string;
+  back: { label: string; href: string };
+}
+
+const { title, lead, back } = Astro.props;
+const hasAside = Astro.slots.has('aside');
+---
+
+<BaseLayout title={title} description={lead} type="article">
+  <article>
+    <header class="pt-6 pb-8 sm:pt-10">
+      <a href={back.href} class="text-sm text-muted hover:text-ink">
+        ← {back.label}
+      </a>
+      {Astro.slots.has('meta') && (
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <slot name="meta" />
+        </div>
+      )}
+      <h1 class="mt-3 text-4xl font-extrabold tracking-tight break-words sm:text-5xl">{title}</h1>
+      <Rule />
+      {lead && <p class="mt-5 max-w-3xl text-lg leading-snug font-semibold">{lead}</p>}
+    </header>
+
+    <div class:list={[hasAside && 'grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem]']}>
+      <div class="prose">
+        <slot />
+      </div>
+      <slot name="aside" />
+    </div>
+  </article>
+</BaseLayout>

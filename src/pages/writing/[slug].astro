@@ -1,22 +1,31 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import PageHeader from '../../components/PageHeader.astro';
-import { formatDate, getPublishedPosts } from '../../lib/content';
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+import DraftBadge from '@/components/writing/DraftBadge.astro';
+import { formatDate } from '@/lib/format';
+import { getPosts } from '@/lib/content';
 
 export const getStaticPaths = (async () => {
-  const posts = await getPublishedPosts();
+  const posts = await getPosts();
   return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }) satisfies GetStaticPaths;
 
 const { post } = Astro.props;
+const d = post.data;
 const { Content } = await render(post);
-const meta = [formatDate(post.data.date), ...post.data.tags].join(' · ');
 ---
 
-<Base title={post.data.title} description={post.data.description} type="article">
-  <a href="/writing/" class="mt-6 inline-block text-sm text-muted hover:text-ink sm:mt-10">← Writing</a>
-  <PageHeader title={post.data.title} meta={meta} lead={post.data.description} />
-  <div class="prose"><Content /></div>
-</Base>
+<ArticleLayout title={d.title} lead={d.description} back={{ label: 'Writing', href: '/writing/' }}>
+  <Fragment slot="meta">
+    <time datetime={d.date.toISOString()} class="font-mono text-xs text-dim">
+      {formatDate(d.date)}
+    </time>
+    {d.tags.map((t) => (
+      <span class="font-mono text-xs text-muted">#{t}</span>
+    ))}
+    {d.draft && <DraftBadge />}
+  </Fragment>
+
+  <Content />
+</ArticleLayout>

@@ -8,7 +8,6 @@ year: 2025
 featured: true
 order: 3
 private: true
-
 ---
 
 ## Overview

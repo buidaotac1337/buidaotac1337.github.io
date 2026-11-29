@@ -1,0 +1,53 @@
+---
+// One publication. Anything in the default slot (e.g. the abstract) is shown under it.
+import Chip from '@/components/ui/Chip.astro';
+import TextLink from '@/components/ui/TextLink.astro';
+import { SITE } from '@/config/site';
+import type { Publication } from '@/lib/content';
+
+interface Props {
+  pub: Publication;
+}
+
+const d = Astro.props.pub.data;
+const meta = [d.location, d.pages && `pp. ${d.pages}`, d.publisher, d.note]
+  .filter(Boolean)
+  .join(' · ');
+const links = [...(d.doi ? [{ label: 'DOI', href: `https://doi.org/${d.doi}` }] : []), ...d.links];
+const isMe = (author: string) => (SITE.authorNames as readonly string[]).includes(author);
+---
+
+<article class="grid gap-3 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-5">
+  <div>
+    <Chip class="py-1">{`${d.venue} ${d.year}`}</Chip>
+  </div>
+  <div>
+    <h3 class="text-[15px] leading-snug font-bold tracking-tight">{d.title}</h3>
+    <p class="mt-1 text-[13px] text-muted">
+      {d.authors.map((a, i) => (
+        <>
+          <span class:list={[isMe(a) && 'font-semibold text-ink underline underline-offset-4']}>
+            {a}
+          </span>
+          {i < d.authors.length - 1 && ' · '}
+        </>
+      ))}
+    </p>
+    {d.proceedings && <p class="mt-0.5 text-[13px] text-muted">{d.proceedings}</p>}
+    {meta && <p class="mt-0.5 font-mono text-[11px] text-dim">{meta}</p>}
+    {links.length > 0 && (
+      <p class="mt-2 flex flex-wrap gap-x-3 text-[13px]">
+        {links.map((l) => (
+          <TextLink href={l.href} external={l.href.startsWith('http')}>
+            {l.label}
+          </TextLink>
+        ))}
+      </p>
+    )}
+    {Astro.slots.has('default') && (
+      <div class="mt-3">
+        <slot />
+      </div>
+    )}
+  </div>
+</article>

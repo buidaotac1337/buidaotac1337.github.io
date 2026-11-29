@@ -1,0 +1,30 @@
+---
+// Black 1px frame with a grey running number, as on the poster.
+import TextLink from './TextLink.astro';
+import { pad2 } from '@/lib/format';
+
+interface Props {
+  index: number;
+  title: string;
+  id?: string;
+  action?: { label: string; href: string };
+}
+
+const { index, title, id, action } = Astro.props;
+const titleId = id && `${id}-title`;
+---
+
+<section id={id} class="border border-ink p-5 sm:p-7" aria-labelledby={titleId}>
+  <div class="mb-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+    <h2 id={titleId} class="text-xl font-bold tracking-tight sm:text-2xl">
+      <span class="mr-4 font-semibold text-dim tabular-nums">{pad2(index)}</span>
+      {title}
+    </h2>
+    {action && (
+      <TextLink href={action.href} class="text-sm">
+        {action.label} →
+      </TextLink>
+    )}
+  </div>
+  <slot />
+</section>

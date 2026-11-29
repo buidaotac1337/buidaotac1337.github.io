@@ -1,0 +1,19 @@
+---
+import SectionFrame from '@/components/ui/SectionFrame.astro';
+import PublicationItem from '@/components/publications/PublicationItem.astro';
+import type { Publication } from '@/lib/content';
+
+interface Props {
+  index: number;
+  publications: Publication[];
+}
+const { index, publications } = Astro.props;
+---
+
+<SectionFrame index={index} id="publications" title="Publications">
+  <div class="space-y-6">
+    {publications.map((p) => (
+      <PublicationItem pub={p} />
+    ))}
+  </div>
+</SectionFrame>

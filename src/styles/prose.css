@@ -1,0 +1,52 @@
+/* Long-form text for project pages, publications and posts. */
+@layer components {
+  .prose {
+    @apply text-[15px] leading-7 text-ink;
+    max-width: 68ch;
+  }
+  .prose > * + * {
+    @apply mt-4;
+  }
+  .prose h2 {
+    @apply mt-10 text-xl font-bold tracking-tight;
+  }
+  .prose h3 {
+    @apply mt-8 text-base font-bold;
+  }
+  .prose a {
+    @apply text-accent underline-offset-4 hover:underline;
+  }
+  .prose strong {
+    @apply font-semibold;
+  }
+  .prose ul {
+    @apply list-[square] pl-5;
+  }
+  .prose ol {
+    @apply list-decimal pl-5;
+  }
+  .prose li + li {
+    @apply mt-1;
+  }
+  .prose li::marker {
+    @apply text-dim;
+  }
+  .prose code {
+    @apply bg-panel px-1 py-0.5 font-mono text-[0.85em];
+  }
+  .prose pre {
+    @apply overflow-x-auto border border-line bg-panel p-4 text-[13px] leading-6;
+  }
+  .prose pre code {
+    @apply bg-transparent p-0;
+  }
+  .prose blockquote {
+    @apply border-l-4 border-ink bg-panel px-4 py-3 text-muted;
+  }
+  .prose hr {
+    @apply my-8 border-line;
+  }
+  .prose img {
+    @apply border border-line;
+  }
+}

@@ -1,4 +1,6 @@
 ---
+import Rule from './Rule.astro';
+
 interface Props {
   title: string;
   lead?: string;
@@ -9,8 +11,8 @@ const { title, lead, meta } = Astro.props;
 
 <div class="pt-6 pb-8 sm:pt-10">
   {meta && <p class="mb-2 text-xs text-muted">{meta}</p>}
-  <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl">{title}</h1>
-  <div class="mt-5 h-0.5 bg-ink"></div>
+  <h1 class="text-4xl font-extrabold tracking-tight break-words sm:text-5xl">{title}</h1>
+  <Rule />
   {lead && <p class="mt-5 max-w-2xl text-[15px] leading-relaxed text-muted">{lead}</p>}
   <slot />
 </div>
