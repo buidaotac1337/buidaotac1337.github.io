@@ -16,7 +16,11 @@ const d = post.data;
 const { Content } = await render(post);
 ---
 
-<ArticleLayout title={d.title} lead={d.description} back={{ label: 'Writing', href: '/writing/' }}>
+<ArticleLayout
+  title={d.title}
+  lead={d.description}
+  parent={{ label: 'Writing', href: '/writing/' }}
+>
   <Fragment slot="meta">
     <time datetime={d.date.toISOString()} class="font-mono text-xs text-dim">
       {formatDate(d.date)}

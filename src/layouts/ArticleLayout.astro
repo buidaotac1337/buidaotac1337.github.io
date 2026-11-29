@@ -1,27 +1,27 @@
 ---
 // Shared frame for detail pages (a project, a post):
-// back link → meta row → title → rule → lead → prose body (+ optional sidebar).
+// breadcrumb → meta row → title → rule → lead → prose body (+ optional sidebar).
 //
 // Slots: `meta` (chips, status, date), default (body), `aside` (sidebar).
 import BaseLayout from './BaseLayout.astro';
+import Breadcrumb from '@/components/ui/Breadcrumb.astro';
 import Rule from '@/components/ui/Rule.astro';
 
 interface Props {
   title: string;
   lead?: string;
-  back: { label: string; href: string };
+  /** The listing this page belongs to, e.g. { label: 'Projects', href: '/projects/' }. */
+  parent: { label: string; href: string };
 }
 
-const { title, lead, back } = Astro.props;
+const { title, lead, parent } = Astro.props;
 const hasAside = Astro.slots.has('aside');
 ---
 
 <BaseLayout title={title} description={lead} type="article">
   <article>
     <header class="pt-6 pb-8 sm:pt-10">
-      <a href={back.href} class="text-sm text-muted hover:text-ink">
-        ← {back.label}
-      </a>
+      <Breadcrumb items={[parent, { label: title }]} />
       {Astro.slots.has('meta') && (
         <div class="mt-6 flex flex-wrap items-center gap-3">
           <slot name="meta" />

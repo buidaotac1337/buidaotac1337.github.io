@@ -1,0 +1,54 @@
+---
+// Mono breadcrumb, e.g. "Projects / project-gamma".
+// The last item is the current page (no href). Also emits schema.org BreadcrumbList,
+// with Home prepended, for search engines.
+import { SITE } from '@/config/site';
+
+export interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: Crumb[];
+}
+
+const { items } = Astro.props;
+const base = Astro.site ?? SITE.url;
+const abs = (href: string) => new URL(href, base).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ label: 'Home', href: '/' }, ...items].map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    item: abs(c.href ?? Astro.url.pathname),
+  })),
+};
+---
+
+<nav aria-label="Breadcrumb" class="font-mono text-xs">
+  <ol class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+    {items.map((c, i) => (
+      <li class="flex min-w-0 items-center gap-x-2">
+        {i > 0 && (
+          <span class="text-dim" aria-hidden="true">
+            /
+          </span>
+        )}
+        {c.href ? (
+          <a href={c.href} class="text-muted underline-offset-4 hover:text-ink hover:underline">
+            {c.label}
+          </a>
+        ) : (
+          <span aria-current="page" class="truncate text-ink">
+            {c.label}
+          </span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

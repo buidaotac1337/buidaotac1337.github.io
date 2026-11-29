@@ -17,7 +17,7 @@ const d = project.data;
 const { Content } = await render(project);
 ---
 
-<ArticleLayout title={d.title} lead={d.summary} back={{ label: 'Projects', href: '/projects/' }}>
+<ArticleLayout title={d.title} lead={d.summary} parent={{ label: 'Projects', href: '/projects/' }}>
   <Fragment slot="meta">
     <Chip>{d.kind}</Chip>
     <StatusDot status={d.status} />

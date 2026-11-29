@@ -27,7 +27,7 @@ src/
     status.ts      project status → colour classes
     format.ts      formatDate, pad2
   components/
-    ui/            primitives: Button, Chip, TextLink, Label, Rule, SectionFrame, PageHeader
+    ui/            primitives: Button, Chip, TextLink, Label, Rule, Breadcrumb, SectionFrame, PageHeader
     layout/        Header, Footer, Seo
     home/          Hero and one component per home-page section
     projects/      ProjectCard, ProjectGrid, ProjectFacts, StatusDot, StatusLegend
