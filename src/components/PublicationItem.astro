@@ -1,0 +1,49 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Chip from './Chip.astro';
+import { SITE } from '../site';
+
+interface Props {
+  pub: CollectionEntry<'publications'>;
+}
+
+const { pub } = Astro.props;
+const d = pub.data;
+---
+
+<article class="grid gap-3 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-5">
+  <div><Chip class="py-1">{`${d.venue} ${d.year}`}</Chip></div>
+  <div>
+    <h3 class="text-[15px] leading-snug font-bold tracking-tight">{d.title}</h3>
+    <p class="mt-1 text-[13px] text-muted">
+      {
+        d.authors.map((a, i) => (
+          <>
+            <span class:list={[a === SITE.name && 'font-semibold text-ink underline underline-offset-4']}>
+              {a}
+            </span>
+            {i < d.authors.length - 1 && ' · '}
+          </>
+        ))
+      }
+    </p>
+    {
+      (d.note || d.location) && (
+        <p class="mt-0.5 font-mono text-[11px] text-dim">
+          {[d.note, d.location].filter(Boolean).join(' · ')}
+        </p>
+      )
+    }
+    {
+      d.links.length > 0 && (
+        <p class="mt-2 flex flex-wrap gap-x-3 text-[13px]">
+          {d.links.map((l) => (
+            <a href={l.href} class="text-accent underline-offset-4 hover:underline">
+              {l.label}
+            </a>
+          ))}
+        </p>
+      )
+    }
+  </div>
+</article>

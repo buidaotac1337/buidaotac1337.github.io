@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Button from '../components/Button.astro';
+---
+
+<Base title="Not found">
+  <PageHeader title="404" meta="Not found" lead="This page does not exist, or it moved.">
+    <div class="mt-6"><Button href="/">Back to home</Button></div>
+  </PageHeader>
+</Base>

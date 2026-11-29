@@ -1,0 +1,14 @@
+---
+// Solid black label, like the P1 / Abstain chips on the poster.
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<span
+  class:list={[
+    'inline-block bg-ink px-2 py-0.5 font-mono text-[11px] font-semibold tracking-wide whitespace-nowrap text-paper uppercase',
+    className,
+  ]}><slot /></span
+>

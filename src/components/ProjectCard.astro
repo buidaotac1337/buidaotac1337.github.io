@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Chip from './Chip.astro';
+import { STATUS } from '../lib/status';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const d = project.data;
+const status = STATUS[d.status];
+---
+
+<a
+  href={`/projects/${project.id}/`}
+  class:list={[
+    'group flex h-full flex-col border-l-4 bg-panel p-4 transition-colors hover:bg-panel-hover',
+    status.bar,
+  ]}
+>
+  <div class="flex items-start justify-between gap-3">
+    <h3 class="text-[15px] font-bold tracking-tight group-hover:underline group-hover:underline-offset-4">
+      {d.title}
+    </h3>
+    <Chip>{d.kind}</Chip>
+  </div>
+  <p class="mt-1.5 flex-1 text-[13px] leading-relaxed text-muted">{d.summary}</p>
+  <div class="mt-3 flex items-center justify-between gap-3 font-mono text-[11px] text-dim">
+    <span class="truncate">{d.stack.join(' · ')}</span>
+    <span class="shrink-0">
+      {d.private && <span class="mr-2">private</span>}
+      <span class="sr-only">Status: {status.label}. Year:</span>
+      {d.year}
+    </span>
+  </div>
+</a>
