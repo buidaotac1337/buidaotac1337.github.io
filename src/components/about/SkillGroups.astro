@@ -1,0 +1,21 @@
+---
+import Label from '@/components/ui/Label.astro';
+
+interface Props {
+  groups: { group: string; items: string[] }[];
+}
+const { groups } = Astro.props;
+---
+
+<dl class="grid gap-3 sm:grid-cols-3">
+  {groups.map((g) => (
+    <div class="bg-panel p-4">
+      <Label as="dt">{g.group}</Label>
+      <dd class="mt-2 flex flex-wrap gap-1.5">
+        {g.items.map((s) => (
+          <span class="border border-line bg-paper px-2 py-0.5 text-[13px]">{s}</span>
+        ))}
+      </dd>
+    </div>
+  ))}
+</dl>

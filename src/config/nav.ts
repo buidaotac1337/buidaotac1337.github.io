@@ -10,4 +10,5 @@ export const NAV: NavItem[] = [
   { label: 'Projects', href: '/projects/' },
   { label: 'Publications', href: '/publications/' },
   { label: 'Notes', href: '/notes/', requires: 'notes' },
+  { label: 'Who am I', href: '/about/' },
 ];

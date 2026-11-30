@@ -1,0 +1,58 @@
+---
+// "Who am I". All content comes from src/content/about/index.md.
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import SectionFrame from '@/components/ui/SectionFrame.astro';
+import FactList from '@/components/about/FactList.astro';
+import Timeline from '@/components/about/Timeline.astro';
+import SkillGroups from '@/components/about/SkillGroups.astro';
+import { SITE } from '@/config/site';
+import { getAbout } from '@/lib/content';
+
+const about = await getAbout();
+const d = about.data;
+const { Content } = await render(about);
+
+const experience = d.experience.map((e) => ({ ...e, title: e.role, place: e.org }));
+const education = d.education.map((e) => ({ ...e, title: e.degree, place: e.school }));
+
+// Numbered sections below the intro; empty ones are skipped.
+const sections = [
+  { title: 'Experience', id: 'experience', show: experience.length > 0 },
+  { title: 'Education', id: 'education', show: education.length > 0 },
+  { title: 'Skills', id: 'skills', show: d.skills.length > 0 },
+].filter((s) => s.show);
+const indexOf = (id: string) => sections.findIndex((s) => s.id === id) + 1;
+---
+
+<BaseLayout title={d.title} description={d.description}>
+  <PageHeader title={d.title} meta={SITE.name} lead={d.description} />
+
+  <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem]">
+    <div class="prose">
+      <Content />
+    </div>
+    {d.facts.length > 0 && <FactList facts={d.facts} />}
+  </div>
+
+  {sections.length > 0 && (
+    <div class="mt-12 space-y-6">
+      {experience.length > 0 && (
+        <SectionFrame index={indexOf('experience')} id="experience" title="Experience">
+          <Timeline items={experience} />
+        </SectionFrame>
+      )}
+      {education.length > 0 && (
+        <SectionFrame index={indexOf('education')} id="education" title="Education">
+          <Timeline items={education} />
+        </SectionFrame>
+      )}
+      {d.skills.length > 0 && (
+        <SectionFrame index={indexOf('skills')} id="skills" title="Skills">
+          <SkillGroups groups={d.skills} />
+        </SectionFrame>
+      )}
+    </div>
+  )}
+</BaseLayout>

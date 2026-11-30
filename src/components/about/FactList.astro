@@ -1,0 +1,23 @@
+---
+// Sidebar facts on the "Who am I" page.
+import Label from '@/components/ui/Label.astro';
+import TextLink from '@/components/ui/TextLink.astro';
+
+interface Props {
+  facts: { label: string; value: string; href?: string }[];
+}
+const { facts } = Astro.props;
+---
+
+<aside class="h-fit border-l-4 border-ink bg-panel p-5 text-sm lg:sticky lg:top-6">
+  <dl class="space-y-4">
+    {facts.map((f) => (
+      <div>
+        <Label as="dt">{f.label}</Label>
+        <dd class="mt-1 break-words">
+          {f.href ? <TextLink href={f.href}>{f.value}</TextLink> : f.value}
+        </dd>
+      </div>
+    ))}
+  </dl>
+</aside>

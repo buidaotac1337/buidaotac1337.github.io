@@ -24,6 +24,9 @@ const github = SITE.contact.find((c) => c.label === 'GitHub');
   <p class="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted">{SITE.intro}</p>
   <div class="mt-7 flex flex-wrap gap-3">
     <Button href="/projects/">View projects</Button>
+    <Button href="/about/" variant="outline">
+      Who am I
+    </Button>
     {github && (
       <Button href={github.href} variant="outline" external>
         GitHub

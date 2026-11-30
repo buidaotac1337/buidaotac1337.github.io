@@ -1,0 +1,38 @@
+---
+// Period on the left, what/where on the right. Used for experience and education.
+import TextLink from '@/components/ui/TextLink.astro';
+
+export interface TimelineItem {
+  period: string;
+  title: string;
+  place: string;
+  href?: string;
+  summary?: string;
+}
+
+interface Props {
+  items: TimelineItem[];
+}
+const { items } = Astro.props;
+---
+
+<ol class="divide-y divide-line border-y border-line">
+  {items.map((it) => (
+    <li class="grid gap-1 py-4 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-6">
+      <span class="font-mono text-xs leading-6 text-dim">{it.period}</span>
+      <div>
+        <p class="font-semibold">{it.title}</p>
+        <p class="text-sm text-muted">
+          {it.href ? (
+            <TextLink href={it.href} external>
+              {it.place}
+            </TextLink>
+          ) : (
+            it.place
+          )}
+        </p>
+        {it.summary && <p class="mt-1.5 text-sm leading-relaxed text-muted">{it.summary}</p>}
+      </div>
+    </li>
+  ))}
+</ol>
