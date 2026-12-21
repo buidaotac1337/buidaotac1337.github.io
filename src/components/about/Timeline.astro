@@ -14,12 +14,14 @@ interface Props {
   items: TimelineItem[];
 }
 const { items } = Astro.props;
+// Drop the period column when no item has one.
+const hasPeriod = items.some((it) => it.period);
 ---
 
 <ol class="divide-y divide-line border-y border-line">
   {items.map((it) => (
-    <li class="grid gap-1 py-4 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-6">
-      <span class="font-mono text-xs leading-6 text-dim">{it.period}</span>
+    <li class:list={['grid gap-1 py-4', hasPeriod && 'sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-6']}>
+      {hasPeriod && <span class="font-mono text-xs leading-6 text-dim">{it.period}</span>}
       <div>
         <p class="font-semibold">{it.title}</p>
         <p class="text-sm text-muted">
