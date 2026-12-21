@@ -1,5 +1,5 @@
 ---
-# The "Who am I" page. Name and location are real; everything else is a dummy placeholder.
+# The "Who am I" page. Location and education are real; everything else is a dummy placeholder.
 title: Who am I
 description: A short introduction. Replace this line with one sentence about yourself.
 facts:
@@ -18,9 +18,14 @@ experience:
     summary: One or two lines about what you did there.
 education:
   - period: 2019 – 2023
-    degree: Placeholder degree
-    school: University name
-    summary: Optional note, e.g. thesis topic or honours.
+    degree: University
+    school: FPT University, Hoa Lac campus, Hanoi
+  - degree: Upper secondary school
+    school: Thang Long High School
+  - degree: Lower secondary school
+    school: Tan Dinh Secondary School
+  - degree: Primary school
+    school: Thinh Liet Primary School
 skills:
   - { group: Languages, items: [Python, TypeScript, SQL] }
   - { group: Web, items: [React, FastAPI, Astro] }

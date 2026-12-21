@@ -21,7 +21,8 @@ export const aboutSchema = z.object({
   education: z
     .array(
       z.object({
-        period: z.string(),
+        /** Optional: leave out when the years are unknown. */
+        period: z.string().optional(),
         degree: z.string(),
         school: z.string(),
         href: link,
