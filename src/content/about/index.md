@@ -18,7 +18,7 @@ experience:
     summary: One or two lines about what you did there.
 education:
   - period: 2019 – 2023
-    degree: University
+    degree: Software Engineering
     school: FPT University, Hoa Lac campus, Hanoi
   - degree: Upper secondary school
     school: Thang Long High School
