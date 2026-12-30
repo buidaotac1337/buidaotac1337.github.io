@@ -44,6 +44,14 @@ food:
       - { name: Chả rươi vỏ quýt, note: ragworm patties with tangerine peel }
       - { name: Chả cá Lã Vọng, note: 'Hanoi-style turmeric fish with dill' }
       - { name: Gà tần thuốc bắc, note: chicken stewed with medicinal herbs }
+  - group: Hotpot
+    items:
+      - { name: Lẩu Thái, note: Thai hotpot }
+      - { name: Lẩu bò nhúng giấm, note: beef dipped in vinegar broth }
+      - { name: Lẩu tôm bầu, note: shrimp and bottle gourd }
+  - group: Fast food
+    items:
+      - { name: Xiên bẩn, note: 'street skewers, literally "dirty skewers"' }
   - group: Instant noodles
     items:
       - { name: Hảo Hảo chua cay, note: hot and sour }
@@ -58,6 +66,9 @@ food:
       - { name: Monster Energy Ultra, note: the white can }
       - { name: Trà bí đao, note: winter melon tea }
       - { name: Tropicana Twister, note: in a can }
+  - group: Go-to drink when out
+    items:
+      - { name: Bạc xỉu đá, note: 'iced coffee with more milk than coffee' }
 # The PC in use now. Keep it in step with the `primary` tags below.
 currentPc:
   title: Current primary PC
