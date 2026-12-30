@@ -128,7 +128,7 @@ hardware:
       - name: Cisco DDR3 ECC
         note: 4 × 8 GB, 1.5 V, pulled from a Cisco machine
         status: past
-      - name: Silicon Power DDR4
+      - name: Silicon Power DDR4-2400
         note: 2 × 4 GB
         status: past
         href: https://www.silicon-power.com/product-detail/DDR4_UDIMM/
