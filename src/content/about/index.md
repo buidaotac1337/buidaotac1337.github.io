@@ -36,13 +36,23 @@ food:
       - { name: Sườn xào chua ngọt, note: sweet and sour pork ribs }
       - { name: Cá rô phi rán, note: fried tilapia }
       - { name: Canh chuối đậu, note: green banana and tofu soup }
+      - { name: Bò sốt vang, note: beef stewed in red wine }
       - { name: Thịt bò xào dưa, note: beef stir-fried with pickled mustard greens }
       - { name: Cơm rang trứng dưa, note: egg fried rice with pickled mustard greens }
   - group: Instant noodles
     items:
       - { name: Hảo Hảo chua cay, note: hot and sour }
+      - { name: Mì gà Micoem, note: chicken }
       - { name: Omachi Spaghetti }
       - { name: Mì cân chần sơ, note: 'noodles sold by weight, briefly blanched' }
+      - { name: Omni mì tôm chanh, note: shrimp and lime }
+  - group: Soft drinks
+    items:
+      - { name: Coca-Cola Zero Sugar }
+      - { name: Dr Thanh, note: 'herbal tea, the one with sugar' }
+      - { name: Monster Energy Ultra, note: the white can }
+      - { name: Trà bí đao, note: winter melon tea }
+      - { name: Tropicana Twister, note: in a can }
 # The PC in use now. Keep it in step with the `primary` tags below.
 currentPc:
   title: Current primary PC
