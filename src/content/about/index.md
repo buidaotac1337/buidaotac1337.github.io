@@ -78,9 +78,9 @@ hardware:
         status: past
         href: https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/expert/spec-sheet/expert-en.pdf
       - name: G.Skill Trident Z RGB DDR4-3600 CL18
-        note: × 2
+        note: 2 × 16 GB, F4-3600C18D-32GTZR
         status: past
-        href: https://www.gskill.com/products/1/165/166/Trident-Z-RGB
+        href: https://www.gskill.com/product/165/166/1562823993/F4-3600C18D-32GTZR
   - group: GPU
     items:
       - name: ASUS Prime Radeon RX 9060 XT
@@ -236,18 +236,18 @@ hardware:
         note: 140 mm, black, ARGB
         status: past
         href: https://www.thermalright.com/product/tl-c14c-s/
-      - name: Thermalright TL-K12-X28-R9
+      - name: Thermalright TL-C12C
         note: 120 mm, black, no RGB
         status: past
-        href: https://www.thermalright.com/product/tl-k12-x28-r9/
-      - name: Thermalright TL-K12
+        href: https://www.thermalright.com/product/tl-c12c/
+      - name: Thermalright TL-C12C-S
         note: 120 mm, black, ARGB
         status: past
-        href: https://www.thermalright.com/product/tl-k12/
-      - name: Thermalright TL-K12R
+        href: https://www.thermalright.com/product/tl-c12c-s/
+      - name: Thermalright TL-C12RB-S V2
         note: 120 mm, black, ARGB, reverse blades
         status: past
-        href: https://www.thermalright.com/product/tl-k12r/
+        href: https://www.thermalright.com/product/tl-c12rb-s-v2/
       - name: ID-COOLING AS-120-ARGB-K
         note: 120 mm, black, ARGB
         status: past
