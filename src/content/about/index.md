@@ -61,6 +61,21 @@ hardware:
       - name: ASRock B760M Pro RS/D4
         status: past
         href: https://www.asrock.com/MB/Intel/B760M%20Pro%20RSD4/
+      - name: Dual-socket X99 board
+        note: OEM, DDR3, green RAM slots
+        status: past
+      - name: NZXT N7 Z790
+        status: past
+        href: https://support.nzxt.com/hc/en-us/articles/37693799549211-N7-Z790-Specs
+      - name: Gigabyte B560M DS3H
+        status: past
+        href: https://www.gigabyte.com/Motherboard/B560M-DS3H-rev-10
+      - name: Lenovo H81 board
+        note: SFF prebuilt
+        status: past
+      - name: Dell H61 board
+        note: prebuilt
+        status: past
   - group: CPU
     items:
       - name: Intel Core Ultra 7 270K Plus
@@ -79,6 +94,19 @@ hardware:
       - name: Intel Core i5-13400F
         status: past
         href: https://www.intel.com/content/www/us/en/products/sku/230501/intel-core-i513400f-processor-20m-cache-up-to-4-60-ghz/specifications.html
+      - name: Intel Xeon E5-2698B v3
+        note: × 2
+        status: past
+        href: https://www.techpowerup.com/cpu-specs/xeon-e5-2698b-v3.c2901
+      - name: Intel Core i5-11400
+        status: past
+        href: https://www.intel.com/content/www/us/en/products/sku/212270/intel-core-i511400-processor-12m-cache-up-to-4-40-ghz/specifications.html
+      - name: Intel Core i5-4460
+        status: past
+        href: https://www.intel.com/content/www/us/en/products/sku/80817/intel-core-i54460-processor-6m-cache-up-to-3-40-ghz/specifications.html
+      - name: Intel Core i3-3220
+        status: past
+        href: https://www.intel.com/content/www/us/en/products/sku/65693/intel-core-i33220-processor-3m-cache-3-30-ghz/specifications.html
   - group: RAM
     items:
       - name: Corsair Vengeance DDR5-6000 CL30
@@ -97,6 +125,13 @@ hardware:
         note: 2 × 16 GB, F4-3600C18D-32GTZR
         status: past
         href: https://www.gskill.com/product/165/166/1562823993/F4-3600C18D-32GTZR
+      - name: Cisco DDR3 ECC
+        note: 4 × 8 GB, 1.5 V, pulled from a Cisco machine
+        status: past
+      - name: Silicon Power DDR4
+        note: 2 × 4 GB
+        status: past
+        href: https://www.silicon-power.com/product-detail/DDR4_UDIMM/
   - group: GPU
     items:
       - name: ASUS Prime Radeon RX 9060 XT
@@ -105,6 +140,13 @@ hardware:
       - name: Sparkle Arc A770 ROC OC
         status: secondary
         href: https://www.sparkle.com.tw/en/products/view/F67d2270b1D0
+      - name: EVGA GeForce GTX 770
+        note: blower cooler
+        status: owned
+        href: https://www.newegg.ca/evga-02g-p4-2770-kr-geforce-gtx-770-2gb-graphics-card-single-fan/p/N82E16814130920
+      - name: GeForce GT 630
+        status: owned
+        href: https://www.techpowerup.com/gpu-specs/geforce-gt-630.c816
       - name: Sparkle Arc A770 Titan OC
         status: past
         href: https://www.sparkle.com.tw/en/products/view/6A1A31428cBE
@@ -209,6 +251,9 @@ hardware:
         note: white, single tower
         status: past
         href: https://www.gamdias.com/en/component/cooler/BOREAS_M2-51D_WH
+      - name: Intel stock cooler
+        note: 11th gen
+        status: past
   - group: Fans
     items:
       - name: Phanteks T30-140
