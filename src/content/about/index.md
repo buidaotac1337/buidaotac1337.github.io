@@ -138,17 +138,23 @@ currentPc:
     - { label: Mouse, value: ATK X1 Pro Max }
     - { label: Mousepad, value: ATK X83 XSoft }
     - { label: Headset, value: HyperX Cloud II }
+collection:
+  - group: CPU
+    items:
+      - name: Intel Core i5-12600
+        note: 'an early unit that still has AVX-512, which Intel fused off in later ones'
+        href: https://github.com/zingaburga/alderlake_avx512/wiki
+  - group: Laptop
+    items:
+      - name: Dell Latitude E4300
+        note: 'from 2008, Centrino 2, about 98% condition, still boots; only the SATA bay cover is missing'
+        href: https://www.dell.com/support/product-details/en-us/product/latitude-e4300/overview
 laptops:
   - group: Current
     items:
       - name: Dell Latitude 5521
         note: 'i5-11400H, 2 × 16 GB DDR4-3200, 1 TB SSD, no dedicated GPU, 1366 × 768 screen'
         href: https://www.dell.com/support/product-details/en-us/product/latitude-15-5521-laptop/overview
-  - group: Collection
-    items:
-      - name: Dell Latitude E4300
-        note: 'from 2008, Centrino 2, about 98% condition, still boots; only the SATA bay cover is missing'
-        href: https://www.dell.com/support/product-details/en-us/product/latitude-e4300/overview
   - group: Past
     items:
       - name: Dell Vostro 3590

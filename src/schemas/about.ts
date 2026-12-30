@@ -2,6 +2,16 @@ import { z } from 'astro/zod';
 
 const link = z.string().optional();
 
+/** Labelled groups of items, each with an optional note and link. */
+const linkedGroups = z
+  .array(
+    z.object({
+      group: z.string(),
+      items: z.array(z.object({ name: z.string(), note: z.string().optional(), href: link })),
+    }),
+  )
+  .default([]);
+
 export const aboutSchema = z.object({
   title: z.string(),
   description: z.string(),
@@ -62,15 +72,10 @@ export const aboutSchema = z.object({
       parts: z.array(z.object({ label: z.string(), value: z.string() })),
     })
     .optional(),
-  /** Laptops, grouped into current, collection and past. Specs go in the note. */
-  laptops: z
-    .array(
-      z.object({
-        group: z.string(),
-        items: z.array(z.object({ name: z.string(), note: z.string().optional(), href: link })),
-      }),
-    )
-    .default([]),
+  /** Pieces worth showing off, grouped by type. */
+  collection: linkedGroups,
+  /** Laptops, grouped into current and past. Specs go in the note. */
+  laptops: linkedGroups,
   /** PC parts used over the years, grouped by type. Groups without items are hidden. */
   hardware: z
     .array(

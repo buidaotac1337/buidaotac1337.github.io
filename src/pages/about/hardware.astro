@@ -1,15 +1,20 @@
 ---
-// "Who am I", hardware tab: the PC in use now, laptops, then every PC part by type.
+// "Who am I", hardware tab: the PC in use now, collection, laptops, then every PC part.
 import AboutLayout from '@/layouts/AboutLayout.astro';
 import SectionFrame from '@/components/ui/SectionFrame.astro';
 import CurrentPc from '@/components/about/CurrentPc.astro';
 import GroupedList from '@/components/about/GroupedList.astro';
 import { getAbout } from '@/lib/content';
 
-const { currentPc, laptops, hardware } = (await getAbout()).data;
+const { currentPc, collection, laptops, hardware } = (await getAbout()).data;
 
 // Numbered frames; missing ones are skipped.
-const ids = [currentPc && 'current', laptops.length > 0 && 'laptops', 'parts'].filter(Boolean);
+const ids = [
+  currentPc && 'current',
+  collection.length > 0 && 'collection',
+  laptops.length > 0 && 'laptops',
+  'parts',
+].filter(Boolean);
 const indexOf = (id: string) => ids.indexOf(id) + 1;
 ---
 
@@ -18,6 +23,11 @@ const indexOf = (id: string) => ids.indexOf(id) + 1;
     {currentPc && (
       <SectionFrame index={indexOf('current')} id="current" title={currentPc.title}>
         <CurrentPc parts={currentPc.parts} />
+      </SectionFrame>
+    )}
+    {collection.length > 0 && (
+      <SectionFrame index={indexOf('collection')} id="collection" title="Collection">
+        <GroupedList groups={collection} />
       </SectionFrame>
     )}
     {laptops.length > 0 && (
