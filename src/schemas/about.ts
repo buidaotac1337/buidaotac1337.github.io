@@ -62,7 +62,7 @@ export const aboutSchema = z.object({
       parts: z.array(z.object({ label: z.string(), value: z.string() })),
     })
     .optional(),
-  /** Laptops, grouped into current and past. Specs go in the note. */
+  /** Laptops, grouped into current, collection and past. Specs go in the note. */
   laptops: z
     .array(
       z.object({
