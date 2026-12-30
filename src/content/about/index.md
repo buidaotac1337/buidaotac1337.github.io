@@ -51,6 +51,27 @@ hobbies:
         items:
           - { name: 'Honkai: Star Rail' }
           - { name: Silver Palace }
+  - title: Shows and anime
+    groups:
+      - group: TV series
+        items:
+          - { name: Bao Thanh Thiên, note: Justice Bao }
+          - { name: Tây Du Ký, note: Journey to the West }
+          - { name: Truyền thuyết Thiếu Lâm Tự II, note: 'The Legend of Shaolin Temple 2, 2009' }
+      - group: Anime
+        items:
+          - { name: Black Clover }
+          - {
+              name: 'Yu-Gi-Oh! Duel Monsters',
+              note: 'only this one, with the Pharaoh and ancient Egypt',
+            }
+  - title: Music
+    groups:
+      - group: Favourite genres
+        items:
+          - { name: House, note: 'in general, including tropical house and future house' }
+          - { name: Future bass }
+          - { name: Dubstep }
   - title: PC building
     link: { label: All parts, href: /about/hardware/ }
     groups:
