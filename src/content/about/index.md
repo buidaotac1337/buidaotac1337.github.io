@@ -29,13 +29,20 @@ skills:
   - { group: Languages, items: [Python, TypeScript, SQL] }
   - { group: Web, items: [React, FastAPI, Astro] }
   - { group: Tools, items: [Docker, PostgreSQL, Git] }
-# Favourite dishes, best first.
+# Ranked lists, best first.
 food:
-  - { name: Sườn xào chua ngọt, note: sweet and sour pork ribs }
-  - { name: Cá rô phi rán, note: fried tilapia }
-  - { name: Canh chuối đậu, note: green banana and tofu soup }
-  - { name: Thịt bò xào dưa, note: beef stir-fried with pickled mustard greens }
-  - { name: Cơm rang trứng dưa, note: egg fried rice with pickled mustard greens }
+  - group: Dishes
+    items:
+      - { name: Sườn xào chua ngọt, note: sweet and sour pork ribs }
+      - { name: Cá rô phi rán, note: fried tilapia }
+      - { name: Canh chuối đậu, note: green banana and tofu soup }
+      - { name: Thịt bò xào dưa, note: beef stir-fried with pickled mustard greens }
+      - { name: Cơm rang trứng dưa, note: egg fried rice with pickled mustard greens }
+  - group: Instant noodles
+    items:
+      - { name: Hảo Hảo chua cay, note: hot and sour }
+      - { name: Omachi Spaghetti }
+      - { name: Mì cân chần sơ, note: 'noodles sold by weight, briefly blanched' }
 # The PC in use now. Keep it in step with the `primary` tags below.
 currentPc:
   title: Current primary PC

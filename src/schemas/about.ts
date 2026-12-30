@@ -31,8 +31,15 @@ export const aboutSchema = z.object({
     )
     .default([]),
   skills: z.array(z.object({ group: z.string(), items: z.array(z.string()) })).default([]),
-  /** Favourite dishes, best first. Names in Vietnamese, note in English. */
-  food: z.array(z.object({ name: z.string(), note: z.string().optional() })).default([]),
+  /** Ranked food lists, best first. Names in Vietnamese, notes in English. */
+  food: z
+    .array(
+      z.object({
+        group: z.string(),
+        items: z.array(z.object({ name: z.string(), note: z.string().optional() })),
+      }),
+    )
+    .default([]),
   /** The PC in use now, shown above the hardware list. Leave out to hide it. */
   currentPc: z
     .object({

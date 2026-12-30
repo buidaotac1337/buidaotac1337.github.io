@@ -61,7 +61,7 @@ const indexOf = (id: string) => sections.findIndex((s) => s.id === id) + 1;
       )}
       {d.food.length > 0 && (
         <SectionFrame index={indexOf('food')} id="food" title="Favourite food">
-          <FoodRanking dishes={d.food} />
+          <FoodRanking groups={d.food} />
         </SectionFrame>
       )}
       {hasHardware && (
