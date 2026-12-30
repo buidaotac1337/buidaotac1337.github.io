@@ -1,0 +1,25 @@
+---
+// Ranked list, best first. Numbers come from the order in the content file.
+import { pad2 } from '@/lib/format';
+
+interface Props {
+  items: { name: string; note?: string }[];
+}
+const { items } = Astro.props;
+---
+
+<ol class="divide-y divide-line border-y border-line">
+  {items.map((it, i) => (
+    <li class="flex items-baseline gap-4 py-3">
+      <span class="font-mono text-xs text-dim tabular-nums" aria-hidden="true">
+        {pad2(i + 1)}
+      </span>
+      <span>
+        <span class="font-semibold" lang="vi">
+          {it.name}
+        </span>
+        {it.note && <span class="text-sm text-muted"> · {it.note}</span>}
+      </span>
+    </li>
+  ))}
+</ol>

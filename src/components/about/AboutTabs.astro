@@ -1,0 +1,30 @@
+---
+// Tab bar of the "Who am I" pages. Each tab is its own page, so it can be linked to.
+import { ABOUT_TABS, type AboutTabId } from '@/config/nav';
+
+interface Props {
+  current: AboutTabId;
+}
+const { current } = Astro.props;
+---
+
+<nav aria-label="Who am I" class="mb-8">
+  <ul class="flex flex-wrap gap-2 text-sm">
+    {Object.entries(ABOUT_TABS).map(([id, tab]) => (
+      <li>
+        <a
+          href={tab.href}
+          aria-current={id === current ? 'page' : undefined}
+          class:list={[
+            'block border px-3 py-1.5 transition-colors',
+            id === current
+              ? 'border-ink bg-ink font-semibold text-paper'
+              : 'border-line text-muted hover:border-ink hover:text-ink',
+          ]}
+        >
+          {tab.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

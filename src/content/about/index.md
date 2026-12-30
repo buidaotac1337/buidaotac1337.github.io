@@ -39,6 +39,9 @@ food:
       - { name: Bò sốt vang, note: beef stewed in red wine }
       - { name: Thịt bò xào dưa, note: beef stir-fried with pickled mustard greens }
       - { name: Cơm rang trứng dưa, note: egg fried rice with pickled mustard greens }
+      - name: Nhộng rang lá chanh
+        note: "silkworm pupae fried with lime leaves and fish sauce, my mum's way"
+      - { name: Chả rươi vỏ quýt, note: ragworm patties with tangerine peel }
   - group: Instant noodles
     items:
       - { name: Hảo Hảo chua cay, note: hot and sour }

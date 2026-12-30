@@ -9,7 +9,7 @@ const path = Astro.url.pathname;
 const isActive = (href: string) => path.startsWith(href);
 ---
 
-<header class="flex items-baseline justify-between gap-6 py-6">
+<header class="flex items-baseline justify-between gap-4 py-6">
   <a
     href="/"
     class="text-2xl font-extrabold tracking-tight text-accent"
@@ -18,7 +18,7 @@ const isActive = (href: string) => path.startsWith(href);
     {SITE.monogram}
   </a>
   <nav aria-label="Main">
-    <ul class="flex gap-4 text-sm sm:gap-6">
+    <ul class="flex gap-3 text-[13px] whitespace-nowrap sm:gap-6 sm:text-sm">
       {links.map((l) => (
         <li>
           <a

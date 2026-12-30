@@ -1,0 +1,23 @@
+---
+// "Who am I", hardware tab: the PC in use now, then every part by type.
+import AboutLayout from '@/layouts/AboutLayout.astro';
+import SectionFrame from '@/components/ui/SectionFrame.astro';
+import CurrentPc from '@/components/about/CurrentPc.astro';
+import HardwareList from '@/components/about/HardwareList.astro';
+import { getAbout } from '@/lib/content';
+
+const { currentPc, hardware } = (await getAbout()).data;
+---
+
+<AboutLayout tab="hardware">
+  <div class="space-y-6">
+    {currentPc && (
+      <SectionFrame index={1} id="current" title={currentPc.title}>
+        <CurrentPc parts={currentPc.parts} />
+      </SectionFrame>
+    )}
+    <SectionFrame index={currentPc ? 2 : 1} id="parts" title="Parts I have used">
+      <HardwareList groups={hardware} />
+    </SectionFrame>
+  </div>
+</AboutLayout>

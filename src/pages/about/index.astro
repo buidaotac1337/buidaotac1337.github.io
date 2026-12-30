@@ -1,16 +1,11 @@
 ---
-// "Who am I". All content comes from src/content/about/index.md.
+// "Who am I", profile tab. All content comes from src/content/about/index.md.
 import { render } from 'astro:content';
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import PageHeader from '@/components/ui/PageHeader.astro';
+import AboutLayout from '@/layouts/AboutLayout.astro';
 import SectionFrame from '@/components/ui/SectionFrame.astro';
 import FactList from '@/components/about/FactList.astro';
 import Timeline from '@/components/about/Timeline.astro';
 import SkillGroups from '@/components/about/SkillGroups.astro';
-import FoodRanking from '@/components/about/FoodRanking.astro';
-import CurrentPc from '@/components/about/CurrentPc.astro';
-import HardwareList from '@/components/about/HardwareList.astro';
-import { SITE } from '@/config/site';
 import { getAbout } from '@/lib/content';
 
 const about = await getAbout();
@@ -19,22 +14,17 @@ const { Content } = await render(about);
 
 const experience = d.experience.map((e) => ({ ...e, title: e.role, place: e.org }));
 const education = d.education.map((e) => ({ ...e, title: e.degree, place: e.school }));
-const hasHardware = d.hardware.some((g) => g.items.length > 0);
 
 // Numbered sections below the intro; empty ones are skipped.
 const sections = [
   { title: 'Experience', id: 'experience', show: experience.length > 0 },
   { title: 'Education', id: 'education', show: education.length > 0 },
   { title: 'Skills', id: 'skills', show: d.skills.length > 0 },
-  { title: 'Favourite food and drinks', id: 'food', show: d.food.length > 0 },
-  { title: 'PC hardware I have used', id: 'hardware', show: hasHardware },
 ].filter((s) => s.show);
 const indexOf = (id: string) => sections.findIndex((s) => s.id === id) + 1;
 ---
 
-<BaseLayout title={d.title} description={d.description}>
-  <PageHeader title={d.title} meta={SITE.name} lead={d.description} />
-
+<AboutLayout tab="profile">
   <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem]">
     <div class="prose">
       <Content />
@@ -59,17 +49,6 @@ const indexOf = (id: string) => sections.findIndex((s) => s.id === id) + 1;
           <SkillGroups groups={d.skills} />
         </SectionFrame>
       )}
-      {d.food.length > 0 && (
-        <SectionFrame index={indexOf('food')} id="food" title="Favourite food and drinks">
-          <FoodRanking groups={d.food} />
-        </SectionFrame>
-      )}
-      {hasHardware && (
-        <SectionFrame index={indexOf('hardware')} id="hardware" title="PC hardware I have used">
-          {d.currentPc && <CurrentPc pc={d.currentPc} />}
-          <HardwareList groups={d.hardware} />
-        </SectionFrame>
-      )}
     </div>
   )}
-</BaseLayout>
+</AboutLayout>

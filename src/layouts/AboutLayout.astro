@@ -1,0 +1,23 @@
+---
+// Shared frame of the "Who am I" pages: header, tab bar, content.
+import BaseLayout from './BaseLayout.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import AboutTabs from '@/components/about/AboutTabs.astro';
+import { ABOUT_TABS, type AboutTab, type AboutTabId } from '@/config/nav';
+import { SITE } from '@/config/site';
+import { getAbout } from '@/lib/content';
+
+interface Props {
+  tab: AboutTabId;
+}
+const { tab } = Astro.props;
+const { title, description } = (await getAbout()).data;
+const current: AboutTab = ABOUT_TABS[tab];
+const lead = current.description ?? description;
+---
+
+<BaseLayout title={tab === 'profile' ? title : `${current.label} · ${title}`} description={lead}>
+  <PageHeader title={title} meta={SITE.name} lead={lead} />
+  <AboutTabs current={tab} />
+  <slot />
+</BaseLayout>

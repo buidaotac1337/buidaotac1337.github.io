@@ -18,7 +18,7 @@ Personal portfolio built with [Astro](https://astro.build) and Tailwind CSS v4, 
 
 ```
 src/
-  config/          site.ts (identity, contact, SEO), nav.ts (menu)
+  config/          site.ts (identity, contact, SEO), nav.ts (menu, "Who am I" tabs)
   content/         Markdown data only: projects/, publications/, notes/, about/
   content.config.ts  collection definitions
   schemas/         Zod schema per collection
@@ -33,8 +33,8 @@ src/
     projects/      ProjectCard, ProjectGrid, ProjectFacts, StatusDot, StatusLegend
     publications/  PublicationItem
     notes/         NoteList, TagList, TableOfContents, SeriesNav
-    about/         FactList, Timeline, SkillGroups, FoodRanking, CurrentPc, HardwareList
-  layouts/         BaseLayout (every page), ArticleLayout (detail pages)
+    about/         FactList, Timeline, AboutTabs, SkillGroups, RankedList, CurrentPc, HardwareList
+  layouts/         BaseLayout (every page), ArticleLayout (detail pages), AboutLayout ("Who am I" tabs)
   pages/           routes: fetch data, compose components, little markup
   styles/          global.css (entry) → tokens.css, base.css, prose.css
 ```

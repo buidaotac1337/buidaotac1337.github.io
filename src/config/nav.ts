@@ -12,3 +12,27 @@ export const NAV: NavItem[] = [
   { label: 'Notes', href: '/notes/', requires: 'notes' },
   { label: 'Who am I', href: '/about/' },
 ];
+
+export interface AboutTab {
+  label: string;
+  href: string;
+  /** Lead text and SEO description of the tab. The profile tab uses its own. */
+  description?: string;
+}
+
+/** Tabs on the "Who am I" pages. */
+export const ABOUT_TABS = {
+  profile: { label: 'Profile', href: '/about/' },
+  food: {
+    label: 'Food and drinks',
+    href: '/about/food/',
+    description: 'What I like to eat and drink, best first.',
+  },
+  hardware: {
+    label: 'PC hardware',
+    href: '/about/hardware/',
+    description: 'The PC I use now, and the parts I have used so far.',
+  },
+} satisfies Record<string, AboutTab>;
+
+export type AboutTabId = keyof typeof ABOUT_TABS;
