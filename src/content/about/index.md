@@ -1,21 +1,13 @@
 ---
-# The "Who am I" page. Location, education, hobbies, food and hardware are real; everything else is a dummy placeholder.
+# The "Who am I" page. No placeholders here: leave a list empty to hide its section.
+# Write a bio below the closing --- to show it on the Profile tab.
 title: Who am I
-description: A short introduction. Replace this line with one sentence about yourself.
+description: An extremely ordinary person.
 facts:
   - { label: Based in, value: 'Hanoi, Vietnam' }
-  - { label: Focus, value: Placeholder focus area }
   - { label: Languages, value: 'Vietnamese, English' }
-  - { label: Contact, value: jane@example.com, href: 'mailto:jane@example.com' }
-experience:
-  - period: 2025 – now
-    role: Placeholder role
-    org: Company name
-    summary: One or two lines about what you do there.
-  - period: 2023 – 2025
-    role: Placeholder role
-    org: Company name
-    summary: One or two lines about what you did there.
+# Add jobs as: { period, role, org, href?, summary? }. The section is hidden while empty.
+experience: []
 education:
   - degree: Software Engineering
     school: FPT University, Hoa Lac campus, Hanoi
@@ -503,11 +495,3 @@ hardware:
         status: owned
         href: https://www.hp.com/us-en/shop/pdp/hyperx-cloud-earbuds-iii-black
 ---
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. This paragraph is where you introduce yourself in your own words: what you work on, what you care about, and how you got here.
-
-Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. A second paragraph can cover what you are doing **now** and what you are looking for next.
-
-## Outside work
-
-Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.

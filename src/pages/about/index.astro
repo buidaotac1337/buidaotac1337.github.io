@@ -11,6 +11,7 @@ import { getAbout } from '@/lib/content';
 const about = await getAbout();
 const d = about.data;
 const { Content } = await render(about);
+const hasBio = Boolean(about.body?.trim());
 
 const experience = d.experience.map((e) => ({ ...e, title: e.role, place: e.org }));
 const education = d.education.map((e) => ({ ...e, title: e.degree, place: e.school }));
@@ -25,15 +26,19 @@ const indexOf = (id: string) => sections.findIndex((s) => s.id === id) + 1;
 ---
 
 <AboutLayout tab="profile">
-  <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem]">
-    <div class="prose">
-      <Content />
+  {hasBio ? (
+    <div class="mb-12 grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem]">
+      <div class="prose">
+        <Content />
+      </div>
+      {d.facts.length > 0 && <FactList facts={d.facts} />}
     </div>
-    {d.facts.length > 0 && <FactList facts={d.facts} />}
-  </div>
+  ) : (
+    d.facts.length > 0 && <FactList facts={d.facts} inline class="mb-6" />
+  )}
 
   {sections.length > 0 && (
-    <div class="mt-12 space-y-6">
+    <div class="space-y-6">
       {experience.length > 0 && (
         <SectionFrame index={indexOf('experience')} id="experience" title="Experience">
           <Timeline items={experience} />
