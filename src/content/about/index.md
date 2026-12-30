@@ -30,6 +30,14 @@ skills:
   - { group: Web, items: [React, FastAPI, Astro] }
   - { group: Tools, items: [Docker, PostgreSQL, Git] }
 hobbies:
+  - title: PC building and electronics
+    link: { label: All parts, href: /about/hardware/ }
+    groups:
+      - group: Top hobby
+        items:
+          - { name: Building PCs, note: my number one }
+          - { name: Trying out keyboards }
+          - { name: Trying out electronics, note: 'new parts, gadgets, anything with a plug' }
   - title: Games
     groups:
       - group: Favourite genres
@@ -72,12 +80,6 @@ hobbies:
           - { name: House, note: 'in general, including tropical house and future house' }
           - { name: Future bass }
           - { name: Dubstep }
-  - title: PC building
-    link: { label: All parts, href: /about/hardware/ }
-    groups:
-      - group: Interest
-        items:
-          - { name: Building PCs, note: and trying out parts }
 # Ranked lists, best first.
 food:
   - group: Dishes
@@ -434,6 +436,36 @@ hardware:
         note: two 50 mm fans
         status: past
         href: https://www.jonsbo.com/en/products/NF1Black.html
+  - group: Keyboard
+    items:
+      - name: Lofree Flow Lite
+        note: grey, red switches
+        status: primary
+        href: https://www.lofree.co/products/flow-lite84-mechanical-keyboard
+      - name: Keychron K3 HE
+        note: black, dark wood frame
+        status: primary
+        href: https://www.keychron.com/products/keychron-k3-he-wireless-magnetic-switch-custom-keyboard
+      - name: HyperX Alloy Origins Core
+        note: TKL, red switches
+        status: past
+        href: https://www.techpowerup.com/review/hyperx-alloy-origins-core-keyboard/
+  - group: Mouse
+    items:
+      - name: ATK X1 Pro Max
+        note: white
+        status: primary
+        href: https://www.atk.store/products/atk-blazing-sky-x1-series-wireless-mouse
+      - name: ZOWIE EC2-B
+        status: past
+        href: https://zowie.benq.com/en-me/mouse/ec2-b.html
+      - name: ZOWIE FK1
+        status: past
+        href: https://www.tomsguide.com/reviews/zowie-fk1
+      - name: SteelSeries Rival 110
+        note: white
+        status: past
+        href: https://www.tomshardware.com/reviews/steelseries-rival-110-gaming-mouse,6168.html
 ---
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. This paragraph is where you introduce yourself in your own words: what you work on, what you care about, and how you got here.
