@@ -42,6 +42,8 @@ food:
       - name: Nhộng rang lá chanh
         note: "silkworm pupae fried with lime leaves and fish sauce, my mum's way"
       - { name: Chả rươi vỏ quýt, note: ragworm patties with tangerine peel }
+      - { name: Chả cá Lã Vọng, note: 'Hanoi-style turmeric fish with dill' }
+      - { name: Gà tần thuốc bắc, note: chicken stewed with medicinal herbs }
   - group: Instant noodles
     items:
       - { name: Hảo Hảo chua cay, note: hot and sour }
