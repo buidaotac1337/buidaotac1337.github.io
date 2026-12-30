@@ -31,6 +31,13 @@ export const aboutSchema = z.object({
     )
     .default([]),
   skills: z.array(z.object({ group: z.string(), items: z.array(z.string()) })).default([]),
+  /** The PC in use now, shown above the hardware list. Leave out to hide it. */
+  currentPc: z
+    .object({
+      title: z.string(),
+      parts: z.array(z.object({ label: z.string(), value: z.string() })),
+    })
+    .optional(),
   /** PC parts used over the years, grouped by type. Groups without items are hidden. */
   hardware: z
     .array(

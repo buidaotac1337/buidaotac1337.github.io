@@ -29,6 +29,21 @@ skills:
   - { group: Languages, items: [Python, TypeScript, SQL] }
   - { group: Web, items: [React, FastAPI, Astro] }
   - { group: Tools, items: [Docker, PostgreSQL, Git] }
+# The PC in use now. Keep it in step with the `primary` tags below.
+currentPc:
+  title: Current primary PC
+  parts:
+    - { label: Case, value: Antec FLUX PRO }
+    - { label: Mainboard, value: ASUS TUF Gaming Z890 }
+    - { label: CPU, value: Intel Core Ultra 7 270K Plus }
+    - { label: RAM, value: 'Corsair Vengeance DDR5-6000 CL30, 2 × 32 GB' }
+    - { label: GPU, value: ASUS Prime Radeon RX 9060 XT }
+    - { label: SSD, value: 'WD_BLACK SN850X 2 TB, Samsung PM9E1 1 TB (OEM)' }
+    - { label: PSU, value: Super Flower Leadex III 1300W }
+    - { label: Cooler, value: 'ARCTIC Liquid Freezer III Pro 420, top-mounted' }
+    - { label: Top fans, value: '3 × Phanteks T30-140, on the radiator' }
+    - { label: Front fans, value: 3 × Phanteks T30-140 }
+    - { label: PSU shroud fans, value: 3 × Phanteks T30-120 }
 # Per item: name, optional note, optional status (primary | secondary | owned | past), optional href. Empty groups are hidden.
 hardware:
   - group: Mainboard
@@ -70,9 +85,10 @@ hardware:
         note: 2 × 32 GB
         status: primary
         href: https://www.corsair.com/us/en/p/memory/cmk64gx5m2b6000c30/vengeance-64gb-2x32gb-ddr5-dram-6000mt-s-cl30-memory-kit-black-cmk64gx5m2b6000c30
-      - name: KingBank DDR5-4800
+      - name: KINGMAX DDR5-4800
         note: 2 × 16 GB
         status: secondary
+        href: https://www.kingmax.com/en/sys-pd/51.html
       - name: TeamGroup T-Create Expert DDR5
         note: two 2 × 16 GB kits, 6400 CL40 and 6000 CL42
         status: past
@@ -101,6 +117,20 @@ hardware:
       - name: INNO3D GeForce RTX 4070 SUPER X3 OC
         status: past
         href: https://www.inno3d.com/product/inno3d-geforce-rtx-4070-super-x3-oc
+  - group: SSD
+    items:
+      - name: WD_BLACK SN850X
+        note: 2 TB
+        status: primary
+        href: https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn850x-nvme-ssd?sku=WDS200T2X0E-00BCA0
+      - name: Samsung PM9E1
+        note: 1 TB, OEM
+        status: primary
+        href: https://semiconductor.samsung.com/ssd/pc-ssd/pm9e1/
+      - name: WD_BLACK SN850X
+        note: 2 TB, another one
+        status: secondary
+        href: https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn850x-nvme-ssd?sku=WDS200T2X0E-00BCA0
   - group: PSU
     items:
       - name: Super Flower Leadex III 1300W
@@ -182,11 +212,12 @@ hardware:
   - group: Fans
     items:
       - name: Phanteks T30-140
-        note: × 3, replacing the stock fans on the ARCTIC 420
+        note: × 6, three of them replacing the stock fans on the ARCTIC 420
         status: primary
         href: https://phanteks.com/product/t30-140/
       - name: Phanteks T30-120
-        status: owned
+        note: × 3
+        status: primary
         href: https://phanteks.com/product/t30-120/
       - name: Noctua NF-F12 industrialPPC-3000
         status: owned

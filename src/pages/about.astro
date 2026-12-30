@@ -7,6 +7,7 @@ import SectionFrame from '@/components/ui/SectionFrame.astro';
 import FactList from '@/components/about/FactList.astro';
 import Timeline from '@/components/about/Timeline.astro';
 import SkillGroups from '@/components/about/SkillGroups.astro';
+import CurrentPc from '@/components/about/CurrentPc.astro';
 import HardwareList from '@/components/about/HardwareList.astro';
 import { SITE } from '@/config/site';
 import { getAbout } from '@/lib/content';
@@ -58,6 +59,7 @@ const indexOf = (id: string) => sections.findIndex((s) => s.id === id) + 1;
       )}
       {hasHardware && (
         <SectionFrame index={indexOf('hardware')} id="hardware" title="PC hardware I have used">
+          {d.currentPc && <CurrentPc pc={d.currentPc} />}
           <HardwareList groups={d.hardware} />
         </SectionFrame>
       )}
