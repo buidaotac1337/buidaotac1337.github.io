@@ -186,59 +186,81 @@ hardware:
         status: primary
         href: https://phanteks.com/product/t30-140/
       - name: Phanteks T30-120
+        status: owned
         href: https://phanteks.com/product/t30-120/
       - name: Noctua NF-F12 industrialPPC-3000
+        status: owned
         href: https://www.noctua.at/en/products/nf-f12-industrialppc-3000-pwm
       - name: Noctua NF-A14 industrialPPC-3000
+        status: owned
         href: https://www.noctua.at/en/products/nf-a14-industrialppc-3000-pwm
-      - name: Noctua NF-F12
-        href: https://www.noctua.at/en/products/nf-f12-pwm
-      - name: Noctua NF-A14
-        href: https://www.noctua.at/en/products/nf-a14-pwm
       - name: Noctua NF-A4x20
+        status: owned
         href: https://www.noctua.at/en/products/nf-a4x20-pwm
       - name: Noctua NF-A4x10
+        status: owned
         href: https://www.noctua.at/en/products/nf-a4x10-pwm
-      - name: ARCTIC P12
-        href: https://www.arctic.de/en/P12/ACFAN00118A
-      - name: ARCTIC P12 Max
-        href: https://www.arctic.de/en/P12-Max/ACFAN00280A
-      - name: ARCTIC P12 Pro
-        href: https://www.arctic.de/en/P12-Pro/ACFAN00305A
-      - name: ARCTIC P14 Max
-        href: https://www.arctic.de/en/P14-Max-Black/ACFAN00287A
       - name: ARCTIC P14 Pro
+        status: owned
         href: https://www.arctic.de/en/P14-Pro/ACFAN00313A
       - name: ARCTIC S4028-15K
         note: 40 mm, 15,000 rpm
+        status: owned
         href: https://www.arctic.de/en/S4028-15K/ACFAN00264A
       - name: Jonsbo HF3-120
+        status: owned
         href: https://www.jonsbo.com/en/products/HF3-120B.html
+      - name: Noctua NF-F12
+        status: past
+        href: https://www.noctua.at/en/products/nf-f12-pwm
+      - name: Noctua NF-A14
+        status: past
+        href: https://www.noctua.at/en/products/nf-a14-pwm
+      - name: ARCTIC P12
+        status: past
+        href: https://www.arctic.de/en/P12/ACFAN00118A
+      - name: ARCTIC P12 Max
+        status: past
+        href: https://www.arctic.de/en/P12-Max/ACFAN00280A
+      - name: ARCTIC P12 Pro
+        status: past
+        href: https://www.arctic.de/en/P12-Pro/ACFAN00305A
+      - name: ARCTIC P14 Max
+        status: past
+        href: https://www.arctic.de/en/P14-Max-Black/ACFAN00287A
       - name: Thermalright TL-C14C
         note: 140 mm, black, no RGB
+        status: past
         href: https://www.thermalright.com/product/tl-c14c/
       - name: Thermalright TL-C14C-S
         note: 140 mm, black, ARGB
+        status: past
         href: https://www.thermalright.com/product/tl-c14c-s/
       - name: Thermalright TL-K12-X28-R9
         note: 120 mm, black, no RGB
+        status: past
         href: https://www.thermalright.com/product/tl-k12-x28-r9/
       - name: Thermalright TL-K12
         note: 120 mm, black, ARGB
+        status: past
         href: https://www.thermalright.com/product/tl-k12/
       - name: Thermalright TL-K12R
         note: 120 mm, black, ARGB, reverse blades
+        status: past
         href: https://www.thermalright.com/product/tl-k12r/
       - name: ID-COOLING AS-120-ARGB-K
         note: 120 mm, black, ARGB
+        status: past
         href: https://www.idcooling.com/product/detail?id=517&name=AS-120-ARGB-K
       - name: ID-COOLING AS-120-ARGB-KR
         note: 120 mm, black, ARGB, reverse blades
+        status: past
         href: https://www.idcooling.com/product/detail?id=585&name=AS-120-ARGB-KR
   - group: RAM cooler
     items:
       - name: Jonsbo NF-1
         note: two 50 mm fans
+        status: past
         href: https://www.jonsbo.com/en/products/NF1Black.html
 ---
 
