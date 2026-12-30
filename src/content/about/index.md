@@ -439,7 +439,7 @@ hardware:
   - group: Keyboard
     items:
       - name: Lofree Flow Lite
-        note: grey, red switches
+        note: grey, Specter switches (linear)
         status: primary
         href: https://www.lofree.co/products/flow-lite84-mechanical-keyboard
       - name: Keychron K3 HE
