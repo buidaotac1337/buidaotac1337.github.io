@@ -7,6 +7,7 @@ import SectionFrame from '@/components/ui/SectionFrame.astro';
 import FactList from '@/components/about/FactList.astro';
 import Timeline from '@/components/about/Timeline.astro';
 import SkillGroups from '@/components/about/SkillGroups.astro';
+import HardwareList from '@/components/about/HardwareList.astro';
 import { SITE } from '@/config/site';
 import { getAbout } from '@/lib/content';
 
@@ -16,12 +17,14 @@ const { Content } = await render(about);
 
 const experience = d.experience.map((e) => ({ ...e, title: e.role, place: e.org }));
 const education = d.education.map((e) => ({ ...e, title: e.degree, place: e.school }));
+const hasHardware = d.hardware.some((g) => g.items.length > 0);
 
 // Numbered sections below the intro; empty ones are skipped.
 const sections = [
   { title: 'Experience', id: 'experience', show: experience.length > 0 },
   { title: 'Education', id: 'education', show: education.length > 0 },
   { title: 'Skills', id: 'skills', show: d.skills.length > 0 },
+  { title: 'PC hardware I have used', id: 'hardware', show: hasHardware },
 ].filter((s) => s.show);
 const indexOf = (id: string) => sections.findIndex((s) => s.id === id) + 1;
 ---
@@ -51,6 +54,11 @@ const indexOf = (id: string) => sections.findIndex((s) => s.id === id) + 1;
       {d.skills.length > 0 && (
         <SectionFrame index={indexOf('skills')} id="skills" title="Skills">
           <SkillGroups groups={d.skills} />
+        </SectionFrame>
+      )}
+      {hasHardware && (
+        <SectionFrame index={indexOf('hardware')} id="hardware" title="PC hardware I have used">
+          <HardwareList groups={d.hardware} />
         </SectionFrame>
       )}
     </div>

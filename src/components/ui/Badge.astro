@@ -3,14 +3,23 @@
 interface Props {
   class?: string;
   title?: string;
+  tone?: keyof typeof TONES;
 }
-const { class: className, title } = Astro.props;
+// One tone per badge, so its colours never compete with a default in the CSS order.
+const TONES = {
+  quiet: 'border-line text-dim',
+  ink: 'border-ink text-ink',
+  green: 'border-ok text-ok',
+  orange: 'border-alt text-alt',
+};
+const { class: className, title, tone = 'quiet' } = Astro.props;
 ---
 
 <span
   title={title}
   class:list={[
-    'inline-block border border-line px-1 font-mono text-[11px] leading-4 whitespace-nowrap text-dim',
+    'inline-block border px-1 font-mono text-[11px] leading-4 whitespace-nowrap',
+    TONES[tone],
     className,
   ]}
 >

@@ -33,7 +33,7 @@ src/
     projects/      ProjectCard, ProjectGrid, ProjectFacts, StatusDot, StatusLegend
     publications/  PublicationItem
     notes/         NoteList, TagList, TableOfContents, SeriesNav
-    about/         FactList, Timeline, SkillGroups
+    about/         FactList, Timeline, SkillGroups, HardwareList
   layouts/         BaseLayout (every page), ArticleLayout (detail pages)
   pages/           routes: fetch data, compose components, little markup
   styles/          global.css (entry) → tokens.css, base.css, prose.css
@@ -45,7 +45,7 @@ Imports use the `@/` alias for `src/`, e.g. `import Chip from '@/components/ui/C
 
 | I want to…                           | Edit                                                                                                                                                                |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Edit the "Who am I" page             | `src/content/about/index.md` (facts, experience, education, skills in frontmatter; bio in the body)                                                                 |
+| Edit the "Who am I" page             | `src/content/about/index.md` (facts, experience, education, skills, hardware in frontmatter; bio in the body)                                                       |
 | Change name, intro, contact          | `src/config/site.ts`                                                                                                                                                |
 | Add a project / paper / note         | New `.md` file in `src/content/<collection>/`                                                                                                                       |
 | Add a field to projects              | `src/schemas/project.ts`, then use it in `components/projects/`                                                                                                     |
@@ -78,7 +78,7 @@ Headings (`##`, `###`) become the "On this page" table of contents. Reading time
 
 - Light theme only. Square corners, 1px ink frames, grey panels.
 - One accent colour (blue): the monogram, the thesis line and links (`TextLink`).
-- Status colours (green, ochre, purple) appear only as 4px bars and legend squares, never as text or fills.
+- Status colours (green, ochre, purple) appear only as 4px bars and legend squares, never as text or fills. One exception: the `primary` (green) and `secondary` (orange) hardware tags on the About page.
 - No raw hex values or one-off colours in components: use the tokens.
 
 ## Deploy

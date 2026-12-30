@@ -1,0 +1,45 @@
+---
+// PC parts grouped by type. Tags: primary (green) and secondary (orange) PC, owned, past.
+import Badge from '@/components/ui/Badge.astro';
+import Label from '@/components/ui/Label.astro';
+import TextLink from '@/components/ui/TextLink.astro';
+import type { About } from '@/lib/content';
+
+interface Props {
+  groups: About['data']['hardware'];
+}
+const groups = Astro.props.groups.filter((g) => g.items.length > 0);
+
+const TONE = { primary: 'green', secondary: 'orange', owned: 'ink', past: 'quiet' } as const;
+---
+
+<dl class="divide-y divide-line border-y border-line">
+  {groups.map((g) => (
+    <div class="grid gap-2 py-4 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-6">
+      <Label as="dt" class="leading-6">
+        {g.group}
+      </Label>
+      <dd>
+        <ul class="space-y-2">
+          {g.items.map((it) => (
+            <li class="flex items-baseline justify-between gap-4">
+              <span>
+                <span class="font-semibold">
+                  {it.href ? (
+                    <TextLink href={it.href} external>
+                      {it.name}
+                    </TextLink>
+                  ) : (
+                    it.name
+                  )}
+                </span>
+                {it.note && <span class="text-sm text-muted"> · {it.note}</span>}
+              </span>
+              {it.status && <Badge tone={TONE[it.status]}>{it.status}</Badge>}
+            </li>
+          ))}
+        </ul>
+      </dd>
+    </div>
+  ))}
+</dl>
