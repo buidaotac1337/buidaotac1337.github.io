@@ -43,6 +43,9 @@ hardware:
       - name: MSI B850MPOWER
         status: owned
         href: https://www.msi.com/Motherboard/B850MPOWER
+      - name: ASRock B760M Pro RS/D4
+        status: past
+        href: https://www.asrock.com/MB/Intel/B760M%20Pro%20RSD4/
   - group: CPU
     items:
       - name: Intel Core Ultra 7 270K Plus
@@ -58,6 +61,9 @@ hardware:
       - name: Intel Core i9-14900KF
         status: past
         href: https://www.intel.com/content/www/us/en/products/sku/236787/intel-core-i9-processor-14900kf-36m-cache-up-to-6-00-ghz/specifications.html
+      - name: Intel Core i5-13400F
+        status: past
+        href: https://www.intel.com/content/www/us/en/products/sku/230501/intel-core-i513400f-processor-20m-cache-up-to-4-60-ghz/specifications.html
   - group: RAM
     items:
       - name: Corsair Vengeance DDR5-6000 CL30
@@ -71,6 +77,10 @@ hardware:
         note: two 2 × 16 GB kits, 6400 CL40 and 6000 CL42
         status: past
         href: https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/expert/spec-sheet/expert-en.pdf
+      - name: G.Skill Trident Z RGB DDR4-3600 CL18
+        note: × 2
+        status: past
+        href: https://www.gskill.com/products/1/165/166/Trident-Z-RGB
   - group: GPU
     items:
       - name: ASUS Prime Radeon RX 9060 XT
@@ -88,6 +98,9 @@ hardware:
       - name: INNO3D GeForce RTX 5070 Twin X2 OC White
         status: past
         href: https://inno3d.com/product/inno3d-geforce-rtx-5070-twin-x2-oc-white
+      - name: INNO3D GeForce RTX 4070 SUPER X3 OC
+        status: past
+        href: https://www.inno3d.com/product/inno3d-geforce-rtx-4070-super-x3-oc
   - group: PSU
     items:
       - name: Super Flower Leadex III 1300W
@@ -112,6 +125,10 @@ hardware:
         note: black
         status: primary
         href: https://www.antec.com/product/case/flux-pro
+      - name: TENOL open-air frame
+        note: black steel, × 2
+        status: secondary
+        href: https://shopee.vn/Khung-m%E1%BB%9F-Khung-m%C3%A1y-t%C3%ADnh-Khung-xe-b%E1%BA%B1ng-th%C3%A9p-%C4%91en-H%E1%BB%97-tr%E1%BB%A3-l%C3%A0m-m%C3%A1t-n%C6%B0%E1%BB%9Bc-360mm-ATX-Micro-ATX-cho-m%C3%A1y-t%C3%ADnh-hi%E1%BB%87u-su%E1%BA%A5t-cao-i.1329094101.40827800113
       - name: Antec C3
         note: black, basic version
         status: past
@@ -124,8 +141,105 @@ hardware:
         note: black
         status: past
         href: https://www.montechpc.com/air-903-base
-  - { group: Cooler, items: [] }
-  - { group: Fans, items: [] }
+      - name: Montech AIR 100
+        note: black
+        status: past
+        href: https://www.montechpc.com/air-100-ARGB
+  - group: Cooler
+    items:
+      - name: ARCTIC Liquid Freezer III Pro 420
+        note: black, no ARGB
+        status: primary
+        href: https://www.arctic.de/en/Liquid-Freezer-III-Pro-420/ACFRE00181A
+      - name: ID-COOLING IS-77-XT
+        status: secondary
+        href: https://www.idcooling.com/product/detail?id=575&name=IS-77-XT+BLACK
+      - name: ID-COOLING IS-67-XT
+        status: owned
+        href: https://www.idcooling.com/product/detail?id=395&name=IS-67-XT+BLACK
+      - name: ARCTIC Liquid Freezer III Pro 360
+        note: black, no ARGB
+        status: past
+        href: https://www.arctic.de/en/Liquid-Freezer-III-Pro-360/ACFRE00180A
+      - name: Noctua NH-D15
+        status: past
+        href: https://www.noctua.at/en/products/nh-d15
+      - name: ID-COOLING FROZN A720
+        status: past
+        href: https://www.idcooling.com/product/detail?id=441&name=FROZN+A720+BLACK
+      - name: Thermalright Peerless Assassin 120 White ARGB
+        note: dual tower
+        status: past
+        href: https://www.thermalright.com/product/peerless-assassin-120-white-argb/
+      - name: Thermalright Assassin X 120 Refined SE
+        note: black, no ARGB, × 2
+        status: past
+        href: https://www.thermalright.com/product/assassin-x-120-refined-se/
+      - name: Gamdias BOREAS M2-51D WH
+        note: white, single tower
+        status: past
+        href: https://www.gamdias.com/en/component/cooler/BOREAS_M2-51D_WH
+  - group: Fans
+    items:
+      - name: Phanteks T30-140
+        note: × 3, replacing the stock fans on the ARCTIC 420
+        status: primary
+        href: https://phanteks.com/product/t30-140/
+      - name: Phanteks T30-120
+        href: https://phanteks.com/product/t30-120/
+      - name: Noctua NF-F12 industrialPPC-3000
+        href: https://www.noctua.at/en/products/nf-f12-industrialppc-3000-pwm
+      - name: Noctua NF-A14 industrialPPC-3000
+        href: https://www.noctua.at/en/products/nf-a14-industrialppc-3000-pwm
+      - name: Noctua NF-F12
+        href: https://www.noctua.at/en/products/nf-f12-pwm
+      - name: Noctua NF-A14
+        href: https://www.noctua.at/en/products/nf-a14-pwm
+      - name: Noctua NF-A4x20
+        href: https://www.noctua.at/en/products/nf-a4x20-pwm
+      - name: Noctua NF-A4x10
+        href: https://www.noctua.at/en/products/nf-a4x10-pwm
+      - name: ARCTIC P12
+        href: https://www.arctic.de/en/P12/ACFAN00118A
+      - name: ARCTIC P12 Max
+        href: https://www.arctic.de/en/P12-Max/ACFAN00280A
+      - name: ARCTIC P12 Pro
+        href: https://www.arctic.de/en/P12-Pro/ACFAN00305A
+      - name: ARCTIC P14 Max
+        href: https://www.arctic.de/en/P14-Max-Black/ACFAN00287A
+      - name: ARCTIC P14 Pro
+        href: https://www.arctic.de/en/P14-Pro/ACFAN00313A
+      - name: ARCTIC S4028-15K
+        note: 40 mm, 15,000 rpm
+        href: https://www.arctic.de/en/S4028-15K/ACFAN00264A
+      - name: Jonsbo HF3-120
+        href: https://www.jonsbo.com/en/products/HF3-120B.html
+      - name: Thermalright TL-C14C
+        note: 140 mm, black, no RGB
+        href: https://www.thermalright.com/product/tl-c14c/
+      - name: Thermalright TL-C14C-S
+        note: 140 mm, black, ARGB
+        href: https://www.thermalright.com/product/tl-c14c-s/
+      - name: Thermalright TL-K12-X28-R9
+        note: 120 mm, black, no RGB
+        href: https://www.thermalright.com/product/tl-k12-x28-r9/
+      - name: Thermalright TL-K12
+        note: 120 mm, black, ARGB
+        href: https://www.thermalright.com/product/tl-k12/
+      - name: Thermalright TL-K12R
+        note: 120 mm, black, ARGB, reverse blades
+        href: https://www.thermalright.com/product/tl-k12r/
+      - name: ID-COOLING AS-120-ARGB-K
+        note: 120 mm, black, ARGB
+        href: https://www.idcooling.com/product/detail?id=517&name=AS-120-ARGB-K
+      - name: ID-COOLING AS-120-ARGB-KR
+        note: 120 mm, black, ARGB, reverse blades
+        href: https://www.idcooling.com/product/detail?id=585&name=AS-120-ARGB-KR
+  - group: RAM cooler
+    items:
+      - name: Jonsbo NF-1
+        note: two 50 mm fans
+        href: https://www.jonsbo.com/en/products/NF1Black.html
 ---
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. This paragraph is where you introduce yourself in your own words: what you work on, what you care about, and how you got here.
