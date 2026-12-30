@@ -134,8 +134,9 @@ currentPc:
     - { label: Top fans, value: '3 × Phanteks T30-140, on the radiator' }
     - { label: Front fans, value: 3 × Phanteks T30-140 }
     - { label: PSU shroud fans, value: 3 × Phanteks T30-120 }
-    - { label: Keyboards, value: 'Lofree Flow Lite, Keychron K3 HE' }
+    - { label: Keyboard, value: Keychron K3 HE }
     - { label: Mouse, value: ATK X1 Pro Max }
+    - { label: Mousepad, value: ATK X83 XSoft }
     - { label: Headset, value: HyperX Cloud II }
 laptops:
   - group: Current
@@ -456,14 +457,14 @@ hardware:
         href: https://www.jonsbo.com/en/products/NF1Black.html
   - group: Keyboard
     items:
-      - name: Lofree Flow Lite
-        note: grey, Specter switches (linear)
-        status: primary
-        href: https://www.lofree.co/products/flow-lite84-mechanical-keyboard
       - name: Keychron K3 HE
         note: black, dark wood frame
         status: primary
         href: https://www.keychron.com/products/keychron-k3-he-wireless-magnetic-switch-custom-keyboard
+      - name: Lofree Flow Lite
+        note: grey, Specter switches (linear)
+        status: owned
+        href: https://www.lofree.co/products/flow-lite84-mechanical-keyboard
       - name: HyperX Alloy Origins Core
         note: TKL, red switches
         status: past
@@ -484,6 +485,12 @@ hardware:
         note: white
         status: past
         href: https://www.tomshardware.com/reviews/steelseries-rival-110-gaming-mouse,6168.html
+  - group: Mousepad
+    items:
+      - name: ATK X83 XSoft
+        note: black, 490 × 420 × 4 mm
+        status: primary
+        href: https://www.atk.store/products/atk-x83-xsoft-esport-gaming-mouse-pad
   - group: Headphones
     items:
       - name: HyperX Cloud II
