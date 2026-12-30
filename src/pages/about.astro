@@ -7,6 +7,7 @@ import SectionFrame from '@/components/ui/SectionFrame.astro';
 import FactList from '@/components/about/FactList.astro';
 import Timeline from '@/components/about/Timeline.astro';
 import SkillGroups from '@/components/about/SkillGroups.astro';
+import FoodRanking from '@/components/about/FoodRanking.astro';
 import CurrentPc from '@/components/about/CurrentPc.astro';
 import HardwareList from '@/components/about/HardwareList.astro';
 import { SITE } from '@/config/site';
@@ -25,6 +26,7 @@ const sections = [
   { title: 'Experience', id: 'experience', show: experience.length > 0 },
   { title: 'Education', id: 'education', show: education.length > 0 },
   { title: 'Skills', id: 'skills', show: d.skills.length > 0 },
+  { title: 'Favourite food', id: 'food', show: d.food.length > 0 },
   { title: 'PC hardware I have used', id: 'hardware', show: hasHardware },
 ].filter((s) => s.show);
 const indexOf = (id: string) => sections.findIndex((s) => s.id === id) + 1;
@@ -55,6 +57,11 @@ const indexOf = (id: string) => sections.findIndex((s) => s.id === id) + 1;
       {d.skills.length > 0 && (
         <SectionFrame index={indexOf('skills')} id="skills" title="Skills">
           <SkillGroups groups={d.skills} />
+        </SectionFrame>
+      )}
+      {d.food.length > 0 && (
+        <SectionFrame index={indexOf('food')} id="food" title="Favourite food">
+          <FoodRanking dishes={d.food} />
         </SectionFrame>
       )}
       {hasHardware && (

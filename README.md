@@ -33,7 +33,7 @@ src/
     projects/      ProjectCard, ProjectGrid, ProjectFacts, StatusDot, StatusLegend
     publications/  PublicationItem
     notes/         NoteList, TagList, TableOfContents, SeriesNav
-    about/         FactList, Timeline, SkillGroups, CurrentPc, HardwareList
+    about/         FactList, Timeline, SkillGroups, FoodRanking, CurrentPc, HardwareList
   layouts/         BaseLayout (every page), ArticleLayout (detail pages)
   pages/           routes: fetch data, compose components, little markup
   styles/          global.css (entry) → tokens.css, base.css, prose.css
@@ -45,7 +45,7 @@ Imports use the `@/` alias for `src/`, e.g. `import Chip from '@/components/ui/C
 
 | I want to…                           | Edit                                                                                                                                                                |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Edit the "Who am I" page             | `src/content/about/index.md` (facts, experience, education, skills, current PC, hardware in frontmatter; bio in the body)                                           |
+| Edit the "Who am I" page             | `src/content/about/index.md` (facts, experience, education, skills, food, current PC, hardware in frontmatter; bio in the body)                                     |
 | Change name, intro, contact          | `src/config/site.ts`                                                                                                                                                |
 | Add a project / paper / note         | New `.md` file in `src/content/<collection>/`                                                                                                                       |
 | Add a field to projects              | `src/schemas/project.ts`, then use it in `components/projects/`                                                                                                     |

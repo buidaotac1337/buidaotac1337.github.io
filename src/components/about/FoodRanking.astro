@@ -1,0 +1,26 @@
+---
+// Favourite dishes, best first. The number comes from the order in the content file.
+import { pad2 } from '@/lib/format';
+import type { About } from '@/lib/content';
+
+interface Props {
+  dishes: About['data']['food'];
+}
+const { dishes } = Astro.props;
+---
+
+<ol class="divide-y divide-line border-y border-line">
+  {dishes.map((dish, i) => (
+    <li class="flex items-baseline gap-4 py-3">
+      <span class="font-mono text-xs text-dim tabular-nums" aria-hidden="true">
+        {pad2(i + 1)}
+      </span>
+      <span>
+        <span class="font-semibold" lang="vi">
+          {dish.name}
+        </span>
+        {dish.note && <span class="text-sm text-muted"> · {dish.note}</span>}
+      </span>
+    </li>
+  ))}
+</ol>

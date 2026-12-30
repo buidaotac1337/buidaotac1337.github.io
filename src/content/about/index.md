@@ -1,5 +1,5 @@
 ---
-# The "Who am I" page. Location, education and hardware are real; everything else is a dummy placeholder.
+# The "Who am I" page. Location, education, food and hardware are real; everything else is a dummy placeholder.
 title: Who am I
 description: A short introduction. Replace this line with one sentence about yourself.
 facts:
@@ -29,6 +29,13 @@ skills:
   - { group: Languages, items: [Python, TypeScript, SQL] }
   - { group: Web, items: [React, FastAPI, Astro] }
   - { group: Tools, items: [Docker, PostgreSQL, Git] }
+# Favourite dishes, best first.
+food:
+  - { name: Sườn xào chua ngọt, note: sweet and sour pork ribs }
+  - { name: Cá rô phi rán, note: fried tilapia }
+  - { name: Canh chuối đậu, note: green banana and tofu soup }
+  - { name: Thịt bò xào dưa, note: beef stir-fried with pickled mustard greens }
+  - { name: Cơm rang trứng dưa, note: egg fried rice with pickled mustard greens }
 # The PC in use now. Keep it in step with the `primary` tags below.
 currentPc:
   title: Current primary PC
