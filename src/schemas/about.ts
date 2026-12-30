@@ -31,6 +31,21 @@ export const aboutSchema = z.object({
     )
     .default([]),
   skills: z.array(z.object({ group: z.string(), items: z.array(z.string()) })).default([]),
+  /** One frame per hobby, with an optional link in its corner. */
+  hobbies: z
+    .array(
+      z.object({
+        title: z.string(),
+        link: z.object({ label: z.string(), href: z.string() }).optional(),
+        groups: z.array(
+          z.object({
+            group: z.string(),
+            items: z.array(z.object({ name: z.string(), note: z.string().optional() })),
+          }),
+        ),
+      }),
+    )
+    .default([]),
   /** Ranked food lists, best first. Names in Vietnamese, notes in English. */
   food: z
     .array(

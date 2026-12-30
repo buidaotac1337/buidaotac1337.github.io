@@ -3,7 +3,7 @@
 import AboutLayout from '@/layouts/AboutLayout.astro';
 import SectionFrame from '@/components/ui/SectionFrame.astro';
 import CurrentPc from '@/components/about/CurrentPc.astro';
-import HardwareList from '@/components/about/HardwareList.astro';
+import GroupedList from '@/components/about/GroupedList.astro';
 import { getAbout } from '@/lib/content';
 
 const { currentPc, hardware } = (await getAbout()).data;
@@ -17,7 +17,7 @@ const { currentPc, hardware } = (await getAbout()).data;
       </SectionFrame>
     )}
     <SectionFrame index={currentPc ? 2 : 1} id="parts" title="Parts I have used">
-      <HardwareList groups={hardware} />
+      <GroupedList groups={hardware} />
     </SectionFrame>
   </div>
 </AboutLayout>

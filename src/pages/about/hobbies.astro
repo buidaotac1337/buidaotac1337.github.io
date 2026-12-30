@@ -1,0 +1,19 @@
+---
+// "Who am I", hobbies tab: one numbered frame per hobby.
+import AboutLayout from '@/layouts/AboutLayout.astro';
+import SectionFrame from '@/components/ui/SectionFrame.astro';
+import GroupedList from '@/components/about/GroupedList.astro';
+import { getAbout } from '@/lib/content';
+
+const { hobbies } = (await getAbout()).data;
+---
+
+<AboutLayout tab="hobbies">
+  <div class="space-y-6">
+    {hobbies.map((h, i) => (
+      <SectionFrame index={i + 1} title={h.title} action={h.link}>
+        <GroupedList groups={h.groups} />
+      </SectionFrame>
+    ))}
+  </div>
+</AboutLayout>

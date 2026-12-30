@@ -1,5 +1,5 @@
 ---
-# The "Who am I" page. Location, education, food and hardware are real; everything else is a dummy placeholder.
+# The "Who am I" page. Location, education, hobbies, food and hardware are real; everything else is a dummy placeholder.
 title: Who am I
 description: A short introduction. Replace this line with one sentence about yourself.
 facts:
@@ -29,6 +29,34 @@ skills:
   - { group: Languages, items: [Python, TypeScript, SQL] }
   - { group: Web, items: [React, FastAPI, Astro] }
   - { group: Tools, items: [Docker, PostgreSQL, Git] }
+hobbies:
+  - title: Games
+    groups:
+      - group: Favourite genres
+        items:
+          - { name: FPS }
+          - { name: Gacha }
+      - group: FPS
+        items:
+          - { name: Counter-Strike, note: 'CS:GO and CS2, my favourite series' }
+          - { name: Valorant }
+          - { name: CrossFire }
+          - { name: PUBG }
+      - group: My CS stats
+        items:
+          - { name: '5,300 hours', note: approximately }
+          - { name: Global Elite, note: highest rank }
+          - { name: '2,133 Elo', note: FACEIT peak }
+      - group: Gacha
+        items:
+          - { name: 'Honkai: Star Rail' }
+          - { name: Silver Palace }
+  - title: PC building
+    link: { label: All parts, href: /about/hardware/ }
+    groups:
+      - group: Interest
+        items:
+          - { name: Building PCs, note: and trying out parts }
 # Ranked lists, best first.
 food:
   - group: Dishes

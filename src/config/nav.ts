@@ -23,6 +23,11 @@ export interface AboutTab {
 /** Tabs on the "Who am I" pages. */
 export const ABOUT_TABS = {
   profile: { label: 'Profile', href: '/about/' },
+  hobbies: {
+    label: 'Hobbies',
+    href: '/about/hobbies/',
+    description: 'What I do for fun.',
+  },
   food: {
     label: 'Food and drinks',
     href: '/about/food/',
