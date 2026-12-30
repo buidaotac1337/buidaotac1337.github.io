@@ -43,6 +43,11 @@ food:
         note: "silkworm pupae fried with lime leaves and fish sauce, my mum's way"
       - { name: Chả rươi vỏ quýt, note: ragworm patties with tangerine peel }
       - { name: Chả cá Lã Vọng, note: 'Hanoi-style turmeric fish with dill' }
+      - { name: Bún đậu mắm tôm, note: rice noodles with fried tofu and shrimp paste }
+      - { name: Nem nướng Nha Trang, note: grilled pork rolls from Nha Trang }
+      - { name: Mì vằn thắn, note: wonton noodle soup }
+      - { name: Đậu rán già chấm mắm tỏi, note: crispy fried tofu with garlic fish sauce }
+      - { name: Đậu tẩm hành, note: fried tofu in scallion fish sauce }
       - { name: Gà tần thuốc bắc, note: chicken stewed with medicinal herbs }
   - group: Hotpot
     items:
@@ -66,9 +71,11 @@ food:
       - { name: Monster Energy Ultra, note: the white can }
       - { name: Trà bí đao, note: winter melon tea }
       - { name: Tropicana Twister, note: in a can }
-  - group: Go-to drink when out
+  - group: Go-to drinks when out
     items:
       - { name: Bạc xỉu đá, note: 'iced coffee with more milk than coffee' }
+      - { name: Cacao đá, note: iced cocoa }
+      - { name: Trà xí muội, note: salted plum tea }
 # The PC in use now. Keep it in step with the `primary` tags below.
 currentPc:
   title: Current primary PC
