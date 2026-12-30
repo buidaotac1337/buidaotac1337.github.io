@@ -142,6 +142,23 @@ currentPc:
     - { label: Top fans, value: '3 × Phanteks T30-140, on the radiator' }
     - { label: Front fans, value: 3 × Phanteks T30-140 }
     - { label: PSU shroud fans, value: 3 × Phanteks T30-120 }
+    - { label: Keyboards, value: 'Lofree Flow Lite, Keychron K3 HE' }
+    - { label: Mouse, value: ATK X1 Pro Max }
+    - { label: Headset, value: HyperX Cloud II }
+laptops:
+  - group: Current
+    items:
+      - name: Dell Latitude 5521
+        note: 'i5-11400H, 2 × 16 GB DDR4-3200, 1 TB SSD, no dedicated GPU, 1366 × 768 screen'
+        href: https://www.dell.com/support/product-details/en-us/product/latitude-15-5521-laptop/overview
+  - group: Past
+    items:
+      - name: Dell Vostro 3590
+        note: i7-10510U, 16 GB, Radeon 610, 256 GB SSD
+        href: https://www.dell.com/support/product-details/en-us/product/vostro-15-3590-laptop/overview
+      - name: Dell Inspiron 15 7577
+        note: i7-7700HQ, 16 GB, GTX 1060 Max-Q, 512 GB SSD and 1 TB HDD
+        href: https://www.notebookcheck.net/Dell-Inspiron-15-7000-7577-i7-7700HQ-GTX-1060-Max-Q-4K-UHD-Laptop-Review.282650.0.html
 # Per item: name, optional note, optional status (primary | secondary | owned | past), optional href. Empty groups are hidden.
 hardware:
   - group: Mainboard
@@ -271,6 +288,10 @@ hardware:
         note: 2 TB, another one
         status: secondary
         href: https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn850x-nvme-ssd?sku=WDS200T2X0E-00BCA0
+      - name: KIOXIA EXCERIA G3
+        note: 1 TB, in the Latitude 5521
+        status: owned
+        href: https://apac.kioxia.com/en-apac/personal/ssd/exceria-g3.html
   - group: PSU
     items:
       - name: Super Flower Leadex III 1300W
@@ -466,6 +487,16 @@ hardware:
         note: white
         status: past
         href: https://www.tomshardware.com/reviews/steelseries-rival-110-gaming-mouse,6168.html
+  - group: Headphones
+    items:
+      - name: HyperX Cloud II
+        note: black
+        status: primary
+        href: https://www.hp.com/bd-en/products/accessories/product-details/2100908595
+      - name: HyperX Cloud Earbuds III
+        note: black
+        status: owned
+        href: https://www.hp.com/us-en/shop/pdp/hyperx-cloud-earbuds-iii-black
 ---
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. This paragraph is where you introduce yourself in your own words: what you work on, what you care about, and how you got here.

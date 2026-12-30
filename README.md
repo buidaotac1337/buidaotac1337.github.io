@@ -45,7 +45,7 @@ Imports use the `@/` alias for `src/`, e.g. `import Chip from '@/components/ui/C
 
 | I want to…                           | Edit                                                                                                                                                                |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Edit the "Who am I" page             | `src/content/about/index.md` (facts, experience, education, skills, hobbies, food, current PC, hardware in frontmatter; bio in the body)                            |
+| Edit the "Who am I" page             | `src/content/about/index.md` (facts, experience, education, skills, hobbies, food, current PC, laptops, hardware in frontmatter; bio in the body)                   |
 | Change name, intro, contact          | `src/config/site.ts`                                                                                                                                                |
 | Add a project / paper / note         | New `.md` file in `src/content/<collection>/`                                                                                                                       |
 | Add a field to projects              | `src/schemas/project.ts`, then use it in `components/projects/`                                                                                                     |

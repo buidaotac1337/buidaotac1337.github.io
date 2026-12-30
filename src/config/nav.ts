@@ -34,9 +34,9 @@ export const ABOUT_TABS = {
     description: 'What I like to eat and drink, best first.',
   },
   hardware: {
-    label: 'PC hardware',
+    label: 'Hardware',
     href: '/about/hardware/',
-    description: 'The PC I use now, and the parts I have used so far.',
+    description: 'The PC and laptop I use now, and everything I have used so far.',
   },
 } satisfies Record<string, AboutTab>;
 

@@ -62,6 +62,15 @@ export const aboutSchema = z.object({
       parts: z.array(z.object({ label: z.string(), value: z.string() })),
     })
     .optional(),
+  /** Laptops, grouped into current and past. Specs go in the note. */
+  laptops: z
+    .array(
+      z.object({
+        group: z.string(),
+        items: z.array(z.object({ name: z.string(), note: z.string().optional(), href: link })),
+      }),
+    )
+    .default([]),
   /** PC parts used over the years, grouped by type. Groups without items are hidden. */
   hardware: z
     .array(
