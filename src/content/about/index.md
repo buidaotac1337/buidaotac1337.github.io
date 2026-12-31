@@ -6,6 +6,12 @@ description: An extremely ordinary person.
 facts:
   - { label: Based in, value: 'Hanoi, Vietnam' }
   - { label: Languages, value: 'Vietnamese, English' }
+# What I am into right now, grouped by area: { group, items: [{ name, note?, href? }] }. Hidden while empty.
+interests:
+  - group: Self-study and research
+    items:
+      - { name: FPGA }
+      - { name: RISC-V }
 # Add jobs as: { period, role, org, href?, summary? }. The section is hidden while empty.
 experience: []
 education:
@@ -28,7 +34,6 @@ hobbies:
       - group: Top hobby
         items:
           - { name: Building PCs, note: my number one }
-          - { name: Trying out keyboards }
           - { name: Trying out electronics, note: 'new parts, gadgets, anything with a plug' }
   - title: Games
     groups:
@@ -131,13 +136,17 @@ currentPc:
     - { label: SSD, value: 'WD_BLACK SN850X 2 TB, Samsung PM9E1 1 TB (OEM)' }
     - { label: PSU, value: Super Flower Leadex III 1300W }
     - { label: Cooler, value: 'ARCTIC Liquid Freezer III Pro 420, top-mounted' }
-    - { label: Top fans, value: '3 × Phanteks T30-140, on the radiator' }
-    - { label: Front fans, value: 3 × Phanteks T30-140 }
-    - { label: PSU shroud fans, value: 3 × Phanteks T30-120 }
-    - { label: Keyboard, value: Keychron K3 HE }
-    - { label: Mouse, value: ATK X1 Pro Max }
-    - { label: Mousepad, value: ATK X83 XSoft }
-    - { label: Headset, value: HyperX Cloud II }
+    - label: Fans
+      value:
+        - 'Top: 3 × Phanteks T30-140, on the radiator'
+        - 'Front: 3 × Phanteks T30-140'
+        - 'PSU shroud: 3 × Phanteks T30-120'
+    - label: Gear
+      value:
+        - 'Keyboard: Keychron K3 HE'
+        - 'Mouse: ATK X1 Pro Max'
+        - 'Mousepad: ATK X83 XSoft'
+        - 'Headset: HyperX Cloud II'
 collection:
   - group: CPU
     items:

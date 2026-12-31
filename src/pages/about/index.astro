@@ -6,6 +6,7 @@ import SectionFrame from '@/components/ui/SectionFrame.astro';
 import FactList from '@/components/about/FactList.astro';
 import Timeline from '@/components/about/Timeline.astro';
 import SkillGroups from '@/components/about/SkillGroups.astro';
+import GroupedList from '@/components/about/GroupedList.astro';
 import { getAbout } from '@/lib/content';
 
 const about = await getAbout();
@@ -18,6 +19,7 @@ const education = d.education.map((e) => ({ ...e, title: e.degree, place: e.scho
 
 // Numbered sections below the intro; empty ones are skipped.
 const sections = [
+  { title: 'Current interests', id: 'interests', show: d.interests.length > 0 },
   { title: 'Experience', id: 'experience', show: experience.length > 0 },
   { title: 'Education', id: 'education', show: education.length > 0 },
   { title: 'Skills', id: 'skills', show: d.skills.length > 0 },
@@ -39,6 +41,11 @@ const indexOf = (id: string) => sections.findIndex((s) => s.id === id) + 1;
 
   {sections.length > 0 && (
     <div class="space-y-6">
+      {d.interests.length > 0 && (
+        <SectionFrame index={indexOf('interests')} id="interests" title="Current interests">
+          <GroupedList groups={d.interests} />
+        </SectionFrame>
+      )}
       {experience.length > 0 && (
         <SectionFrame index={indexOf('experience')} id="experience" title="Experience">
           <Timeline items={experience} />

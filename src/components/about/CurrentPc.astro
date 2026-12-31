@@ -3,7 +3,7 @@
 import Label from '@/components/ui/Label.astro';
 
 interface Props {
-  parts: { label: string; value: string }[];
+  parts: { label: string; value: string | string[] }[];
 }
 const { parts } = Astro.props;
 ---
@@ -12,7 +12,9 @@ const { parts } = Astro.props;
   {parts.map((p) => (
     <div>
       <Label as="dt">{p.label}</Label>
-      <dd class="mt-1">{p.value}</dd>
+      {[p.value].flat().map((line) => (
+        <dd class="mt-1">{line}</dd>
+      ))}
     </div>
   ))}
 </dl>

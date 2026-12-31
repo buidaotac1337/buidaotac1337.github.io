@@ -17,6 +17,8 @@ export const aboutSchema = z.object({
   description: z.string(),
   /** Short key/value facts in the sidebar (Based in, Focus, Languages…). */
   facts: z.array(z.object({ label: z.string(), value: z.string(), href: link })).default([]),
+  /** Current interests, grouped by area. First section of the Profile tab. */
+  interests: linkedGroups,
   experience: z
     .array(
       z.object({
@@ -69,7 +71,10 @@ export const aboutSchema = z.object({
   currentPc: z
     .object({
       title: z.string(),
-      parts: z.array(z.object({ label: z.string(), value: z.string() })),
+      /** `value` is one line of text, or a list shown one per line. */
+      parts: z.array(
+        z.object({ label: z.string(), value: z.union([z.string(), z.array(z.string()).min(1)]) }),
+      ),
     })
     .optional(),
   /** Pieces worth showing off, grouped by type. */
