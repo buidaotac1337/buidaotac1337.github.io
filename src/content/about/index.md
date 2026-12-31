@@ -418,6 +418,10 @@ hardware:
       - name: Jonsbo HF3-120
         status: owned
         href: https://www.jonsbo.com/en/products/HF3-120B.html
+      - name: DeepCool FT12 Slim
+        note: 120 mm, 15 mm thin
+        status: owned
+        href: https://global.deepcool.com/products/Cooling/fans/FT12-SLIM-120mm-Slim-Profile-fan/2024/18088.shtml
       - name: Noctua NF-F12
         status: past
         href: https://www.noctua.at/en/products/nf-f12-pwm
@@ -464,6 +468,26 @@ hardware:
         note: 120 mm, black, ARGB, reverse blades
         status: past
         href: https://www.idcooling.com/product/detail?id=585&name=AS-120-ARGB-KR
+      - name: be quiet! Silent Wings 3
+        note: 140 mm
+        status: past
+        href: https://www.bequiet.com/en/casefans/717
+      - name: Antec Tranquil 140
+        note: 140 mm
+        status: past
+        href: https://www.antec.com/product/cooling/tranquil-140
+      - name: Antec Reverse Fan
+        note: 120 mm, reverse blades
+        status: past
+        href: https://www.antec.com/product/cooling/reverse-fan
+      - name: Bykski 3000 rpm
+        note: 120 mm
+        status: past
+        href: https://www.formulamod.net/products/bykski-high-air-volume-pwm-cooling-fan-3000-rpm-double-ball-bearing-water-cooling-case-radiator-supercharged-120mm-cooler-cf-ap3000ex-x-cf-rbw3000ex-x
+      - name: Jungle Leopard Star T25
+        note: 120 mm, black
+        status: past
+        href: https://sicomp.vn/fan-tan-nhiet-jungle-leopard-star-t25-120mm-mau-en-
   - group: RAM cooler
     items:
       - name: Jonsbo NF-1
@@ -480,6 +504,10 @@ hardware:
         note: grey, Specter switches (linear)
         status: owned
         href: https://www.lofree.co/products/flow-lite84-mechanical-keyboard
+      - name: Akko MOD 005
+        note: Wuque Studio WS Morandi switches (linear)
+        status: past
+        href: https://akkogear.eu/products/mod-005-diy-kit
       - name: HyperX Alloy Origins Core
         note: TKL, red switches
         status: past
@@ -500,12 +528,37 @@ hardware:
         note: white
         status: past
         href: https://www.tomshardware.com/reviews/steelseries-rival-110-gaming-mouse,6168.html
+  - group: Mouse bungee
+    items:
+      - name: Budget mouse bungee
+        note: 'about 200,000 VND'
+        status: past
   - group: Mousepad
     items:
       - name: ATK X83 XSoft
         note: black, 490 × 420 × 4 mm
         status: primary
         href: https://www.atk.store/products/atk-x83-xsoft-esport-gaming-mouse-pad
+      - name: X-raypad Aqua Control II
+        note: Sakura Night
+        status: past
+        href: https://www.maxgaming.com/en/mousepads/aqua-control-ii-mousepad-sakura-night-xl
+      - name: SteelSeries QcK Heavy
+        note: medium
+        status: past
+        href: https://steelseries.com/gaming-mousepads/qck-heavy?mousepadSize=medium
+      - name: DAREU ESP101
+        note: black
+        status: past
+        href: https://memoryzone.com.vn/lot-chuot-dareu-esp101-black
+      - name: DAREU ESP101
+        note: pink
+        status: past
+        href: https://www.phucanh.vn/ban-di-chuot-dare-u-esp101-pink.html
+      - name: DAREU ESP100
+        note: my first mousepad, rough surface
+        status: past
+        href: https://chiaki.vn/ban-di-chuot-gaming-dareu-esp100
   - group: Headphones
     items:
       - name: HyperX Cloud II
