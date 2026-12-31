@@ -287,6 +287,10 @@ hardware:
       - name: INNO3D GeForce RTX 4070 SUPER X3 OC
         status: past
         href: https://www.inno3d.com/product/inno3d-geforce-rtx-4070-super-x3-oc
+      - name: AMD Radeon R7 430
+        note: 'HP OEM card, red version'
+        status: past
+        href: https://www.techpowerup.com/gpu-specs/radeon-r7-430-oem.c2892
   - group: SSD
     items:
       - name: WD_BLACK SN850X
