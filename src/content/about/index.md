@@ -337,10 +337,10 @@ hardware:
         note: 2 TB, another one
         status: secondary
         href: https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn850x-nvme-ssd?sku=WDS200T2X0E-00BCA0
-      - name: KIOXIA EXCERIA G3
+      - name: Kingston NV3
         note: 1 TB, in the Latitude 5521
         status: owned
-        href: https://apac.kioxia.com/en-apac/personal/ssd/exceria-g3.html
+        href: https://www.kingston.com/ssd/nv3-nvme-pcie-ssd
       - name: WD Green SN350
         note: around 250 GB, PCIe 3.0
         status: past
