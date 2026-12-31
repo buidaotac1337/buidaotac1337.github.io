@@ -1,0 +1,15 @@
+---
+// "Who am I", software tab: tools grouped by what they are for.
+import AboutLayout from '@/layouts/AboutLayout.astro';
+import SectionFrame from '@/components/ui/SectionFrame.astro';
+import GroupedList from '@/components/about/GroupedList.astro';
+import { getAbout } from '@/lib/content';
+
+const { software } = (await getAbout()).data;
+---
+
+<AboutLayout tab="software">
+  <SectionFrame index={1} title="Software I use">
+    <GroupedList groups={software} />
+  </SectionFrame>
+</AboutLayout>

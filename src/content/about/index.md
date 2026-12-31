@@ -188,6 +188,78 @@ laptops:
       - name: Acer Aspire E1-431
         note: Intel Pentium, 14-inch
         href: https://www.manualslib.com/manual/440293/Acer-Aspire-E1-431.html
+# Software, grouped by what it is for. Per item: name, optional note, optional href, `favourite: true` for a star.
+software:
+  - group: IDE
+    items:
+      - { name: Visual Studio, href: https://visualstudio.microsoft.com/ }
+      - { name: PyCharm, favourite: true, href: https://www.jetbrains.com/pycharm/ }
+      - { name: Rider, href: https://www.jetbrains.com/rider/ }
+      - { name: IntelliJ IDEA, href: https://www.jetbrains.com/idea/ }
+  - group: Coding agents
+    items:
+      - { name: Claude Desktop, favourite: true, href: https://claude.com/download }
+      - { name: ChatGPT, favourite: true, href: https://chatgpt.com/ }
+      - {
+          name: Google Antigravity,
+          favourite: true,
+          note: IDE and agent,
+          href: https://antigravity.google/,
+        }
+  - group: Source control
+    items:
+      - name: GitHub Desktop
+        favourite: true
+        note: the best one
+        href: https://desktop.github.com/
+      - name: Sourcetree
+        note: 'looks cool and work needed it, but its branch graph wears me out'
+        href: https://www.sourcetreeapp.com/
+  - group: Office
+    items:
+      - name: Microsoft Office
+        favourite: true
+        note: 'the best one, but no money'
+        href: https://www.microsoft.com/microsoft-365
+      - name: Google Docs, Sheets and Slides
+        note: 'decent, and free'
+        href: https://workspace.google.com/products/docs/
+  - group: Research
+    items:
+      - name: Zotero
+        favourite: true
+        note: the best one
+        href: https://www.zotero.org/
+      - name: Mendeley
+        note: 'my first one, but lmao'
+        href: https://www.mendeley.com/
+      - { name: Perplexity, href: https://www.perplexity.ai/ }
+      - name: ResearchRabbit
+        note: left it once AI agents came along
+        href: https://www.researchrabbit.ai/
+  - group: Stress testing
+    items:
+      - { name: AIDA64, href: https://www.aida64.com/ }
+      - { name: OCCT, href: https://www.ocbase.com/ }
+      - { name: y-cruncher, favourite: true, href: https://www.numberworld.org/y-cruncher/ }
+      - name: TestMem5
+        favourite: true
+        note: 'my pick for RAM, above all with the anta777 ABSOLUT config'
+        href: https://github.com/CoolCmd/TestMem5
+      - { name: Linpack Xtreme, href: https://www.techpowerup.com/download/linpack-xtreme/ }
+      - { name: Karhu RAM Test, href: https://www.karhusoftware.com/ramtest/ }
+      - name: CoreCycler
+        note: 'an orchestrator: runs y-cruncher, Prime95 and others one core at a time'
+        href: https://github.com/sp00n/corecycler
+  - group: Monitoring
+    items:
+      - name: HWiNFO
+        favourite: true
+        note: the best one
+        href: https://www.hwinfo.com/
+      - { name: HWMonitor, href: https://www.cpuid.com/softwares/hwmonitor.html }
+      - { name: ZenTimings, href: https://zentimings.com/ }
+      - { name: CPU-Z, href: https://www.cpuid.com/softwares/cpu-z.html }
 # Per item: name, optional note, optional status (primary | secondary | owned | past), optional href, `favourite: true` for a star. Empty groups are hidden.
 hardware:
   - group: Mainboard

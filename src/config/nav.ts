@@ -38,6 +38,11 @@ export const ABOUT_TABS = {
     href: '/about/hardware/',
     description: 'The PC and laptop I use now, and everything I have used so far.',
   },
+  software: {
+    label: 'Software',
+    href: '/about/software/',
+    description: 'The tools I code, write, research and test my PCs with.',
+  },
 } satisfies Record<string, AboutTab>;
 
 export type AboutTabId = keyof typeof ABOUT_TABS;
