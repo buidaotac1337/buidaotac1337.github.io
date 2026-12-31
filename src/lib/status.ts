@@ -4,8 +4,8 @@
 export const STATUSES = ['shipped', 'in-progress', 'research'] as const;
 export type Status = (typeof STATUSES)[number];
 
-export const STATUS: Record<Status, { label: string; bar: string; dot: string }> = {
-  shipped: { label: 'shipped', bar: 'border-ok', dot: 'bg-ok' },
-  'in-progress': { label: 'in progress', bar: 'border-warn', dot: 'bg-warn' },
-  research: { label: 'research', bar: 'border-info', dot: 'bg-info' },
+export const STATUS: Record<Status, { label: string; dot: string }> = {
+  shipped: { label: 'shipped', dot: 'bg-ok' },
+  'in-progress': { label: 'in progress', dot: 'bg-warn' },
+  research: { label: 'research', dot: 'bg-info' },
 };

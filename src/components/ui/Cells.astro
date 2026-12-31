@@ -1,0 +1,17 @@
+---
+// Grid of cells that share 1px ink lines, like a table. Pass the columns in `class`.
+// Every child draws its right and bottom line; the outermost ones are clipped (2px, so
+// that rounding of fractional widths never lets one show),
+// because the frame around the grid already draws them.
+interface Props {
+  as?: 'div' | 'dl' | 'ul';
+  class?: string;
+}
+const { as: Tag = 'div', class: className } = Astro.props;
+---
+
+<div class="overflow-hidden">
+  <Tag class:list={['-mr-0.5 -mb-0.5 grid *:border-r *:border-b *:border-ink', className]}>
+    <slot />
+  </Tag>
+</div>

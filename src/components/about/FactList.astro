@@ -1,32 +1,27 @@
 ---
 // Sidebar facts on the "Who am I" page.
+import Cells from '@/components/ui/Cells.astro';
 import Label from '@/components/ui/Label.astro';
 import TextLink from '@/components/ui/TextLink.astro';
 
 interface Props {
   facts: { label: string; value: string; href?: string }[];
-  /** One row instead of a sticky sidebar, for pages without a bio. */
+  /** One row of cells instead of a sticky sidebar, for pages without a bio. */
   inline?: boolean;
   class?: string;
 }
 const { facts, inline = false, class: className } = Astro.props;
 ---
 
-<aside
-  class:list={[
-    'h-fit border-l-4 border-ink bg-panel p-5 text-sm',
-    !inline && 'lg:sticky lg:top-6',
-    className,
-  ]}
->
-  <dl class={inline ? 'flex flex-wrap gap-x-12 gap-y-4' : 'space-y-4'}>
+<aside class:list={['h-fit border border-ink text-sm', !inline && 'lg:sticky lg:top-6', className]}>
+  <Cells as="dl" class={inline ? 'sm:grid-cols-2' : ''}>
     {facts.map((f) => (
-      <div>
+      <div class="px-cell py-4">
         <Label as="dt">{f.label}</Label>
         <dd class="mt-1 break-words">
           {f.href ? <TextLink href={f.href}>{f.value}</TextLink> : f.value}
         </dd>
       </div>
     ))}
-  </dl>
+  </Cells>
 </aside>

@@ -6,7 +6,7 @@ Read `README.md` first: it maps every kind of change to the file that owns it.
 - Keep all content dummy unless the owner provides real data. Do not pull data from their GitHub account or files into the site.
 - Pages fetch data through `src/lib/content/` and compose components; keep markup in components.
 - Put a component in the folder of its domain (`projects/`, `notes/`…); only domain-free pieces go in `ui/`.
-- Colours and fonts come from `src/styles/tokens.css`. One accent colour (blue) for links, monogram and thesis; status colours only as 4px bars and legend squares (exception: hardware tags on the About page). Square corners, no shadows, no gradients, light theme only.
+- Colours and fonts come from `src/styles/tokens.css`. One accent colour (blue) for links, monogram and thesis; status colours only as the small square next to a status label (exception: hardware tags on the About page). One kind of line: 1px ink, content flush in its frame (`SectionFrame`, `Frame`, `Cells`, `px-cell`). Square corners, no shadows, no gradients, light theme only.
 - Links use `TextLink`, metadata captions use `Label`, black labels use `Chip`, outlined mono labels use `Badge`.
 - Import with the `@/` alias, not `../`.
 - Run `npm run verify` before committing; CI runs the same command and blocks the deploy on failure.

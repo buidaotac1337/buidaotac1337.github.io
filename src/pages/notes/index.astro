@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
 import TextLink from '@/components/ui/TextLink.astro';
+import Frame from '@/components/ui/Frame.astro';
 import NoteList from '@/components/notes/NoteList.astro';
 import TagList from '@/components/notes/TagList.astro';
 import { getNotes, getTags } from '@/lib/content';
@@ -27,6 +28,8 @@ const tags = getTags(notes);
   {notes.length === 0 ? (
     <p class="text-muted">No notes published yet.</p>
   ) : (
-    <NoteList notes={notes} />
+    <Frame>
+      <NoteList notes={notes} />
+    </Frame>
   )}
 </BaseLayout>

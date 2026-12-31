@@ -27,10 +27,10 @@ src/
     status.ts      project status → colour classes
     format.ts      formatDate, pad2
   components/
-    ui/            primitives: Button, Chip, Badge, TextLink, Label, Rule, Breadcrumb, SectionFrame, PageHeader
+    ui/            primitives: Button, Chip, Badge, TextLink, Label, Rule, Breadcrumb, SectionFrame, Frame, Cells, PageHeader
     layout/        Header, Footer, Seo
     home/          Hero and one component per home-page section
-    projects/      ProjectCard, ProjectGrid, ProjectFacts, StatusDot, StatusLegend
+    projects/      ProjectCard, ProjectGrid, ProjectFacts, StatusDot
     publications/  PublicationItem
     notes/         NoteList, TagList, TableOfContents, SeriesNav
     about/         FactList, Timeline, AboutTabs, SkillGroups, RankedList, CurrentPc, GroupedList
@@ -76,9 +76,11 @@ Headings (`##`, `###`) become the "On this page" table of contents. Reading time
 
 ## Theme rules
 
-- Light theme only. Square corners, 1px ink frames, grey panels.
+- Light theme only. Square corners.
+- One kind of line: 1px ink. Frames (`SectionFrame`, `Frame`) hold content that sits flush with them; grids use `Cells`, lists use `divide-y divide-ink`. No faint grey rules, no coloured side bars, no filled panels (grey is only for hover and inline code).
+- Inside a frame, side padding is always `px-cell`, so text lines up with the title.
 - One accent colour (blue): the monogram, the thesis line and links (`TextLink`).
-- Status colours (green, ochre, purple) appear only as 4px bars and legend squares, never as text or fills. One exception: the `primary` (green) and `secondary` (orange) hardware tags on the About page.
+- Status colours (green, ochre, purple) appear only as the small square next to the status label, never as text or fills. One exception: the `primary` (green) and `secondary` (orange) hardware tags on the About page.
 - No raw hex values or one-off colours in components: use the tokens.
 
 ## Deploy

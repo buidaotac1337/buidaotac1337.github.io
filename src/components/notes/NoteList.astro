@@ -12,13 +12,13 @@ const { notes, variant = 'full' } = Astro.props;
 const compact = variant === 'compact';
 ---
 
-<ul class="divide-y divide-line border-y border-line">
+<ul class="divide-y divide-ink">
   {notes.map((n) => (
     <li>
       <a
         href={noteHref(n)}
         class:list={[
-          'group',
+          'group px-cell -outline-offset-2 transition-colors hover:bg-panel',
           compact
             ? 'flex items-baseline justify-between gap-4 py-3'
             : 'grid gap-1 py-4 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-6',

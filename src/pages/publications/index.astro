@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
+import Frame from '@/components/ui/Frame.astro';
 import PublicationItem from '@/components/publications/PublicationItem.astro';
 import { getPublications } from '@/lib/content';
 
@@ -13,9 +14,9 @@ const pubs = await Promise.all(
 <BaseLayout title="Publications" description="Papers and posters.">
   <PageHeader title="Publications" meta={`${pubs.length} items`} />
 
-  <div class="divide-y divide-line border-y border-line">
+  <Frame class="divide-y divide-ink">
     {pubs.map(({ pub, Content }) => (
-      <div class="py-6">
+      <div class="px-cell py-6">
         {pub.body?.trim() ? (
           <PublicationItem pub={pub}>
             <div class="prose text-[14px] text-muted">
@@ -27,5 +28,5 @@ const pubs = await Promise.all(
         )}
       </div>
     ))}
-  </div>
+  </Frame>
 </BaseLayout>

@@ -1,5 +1,6 @@
 ---
-// Parts of the PC in use now. The green bar matches the `primary` tag in GroupedList.
+// Parts of the PC in use now, one cell per part.
+import Cells from '@/components/ui/Cells.astro';
 import Label from '@/components/ui/Label.astro';
 
 interface Props {
@@ -8,13 +9,13 @@ interface Props {
 const { parts } = Astro.props;
 ---
 
-<dl class="grid gap-x-8 gap-y-4 border-l-4 border-ok bg-panel p-5 text-sm sm:grid-cols-2">
+<Cells as="dl" class="text-sm sm:grid-cols-2">
   {parts.map((p) => (
-    <div>
+    <div class="px-cell py-4">
       <Label as="dt">{p.label}</Label>
       {[p.value].flat().map((line) => (
         <dd class="mt-1">{line}</dd>
       ))}
     </div>
   ))}
-</dl>
+</Cells>

@@ -8,9 +8,9 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<ol class="divide-y divide-line border-y border-line">
+<ol class="space-y-3 px-cell py-5">
   {items.map((it, i) => (
-    <li class="flex items-baseline gap-4 py-3">
+    <li class="flex items-baseline gap-4">
       <span class="font-mono text-xs text-dim tabular-nums" aria-hidden="true">
         {pad2(i + 1)}
       </span>

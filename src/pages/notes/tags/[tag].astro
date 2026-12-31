@@ -3,6 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
 import Breadcrumb from '@/components/ui/Breadcrumb.astro';
+import Frame from '@/components/ui/Frame.astro';
 import NoteList from '@/components/notes/NoteList.astro';
 import TagList from '@/components/notes/TagList.astro';
 import { getNotes, getTags } from '@/lib/content';
@@ -28,5 +29,7 @@ const { tag, tags, notes } = Astro.props;
       <TagList tags={tags} current={tag} />
     </div>
   </PageHeader>
-  <NoteList notes={notes} />
+  <Frame>
+    <NoteList notes={notes} />
+  </Frame>
 </BaseLayout>

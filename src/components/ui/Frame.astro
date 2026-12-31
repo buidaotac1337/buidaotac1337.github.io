@@ -1,0 +1,11 @@
+---
+// Plain 1px ink frame, for lists outside a numbered SectionFrame. Content sits flush to it.
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<div class:list={['border border-ink', className]}>
+  <slot />
+</div>

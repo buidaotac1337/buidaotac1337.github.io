@@ -2,19 +2,18 @@
   Design tokens (poster theme). The only place colours and fonts are defined.
 
   Colour carries meaning, never decoration:
-  - ink / paper / greys do all the structural work
+  - every rule and frame is a 1px ink line; panel is only for hover and inline code
   - accent (blue) is reserved for the monogram, the thesis line and links
-  - ok / warn / info appear only as 4px status bars and legend squares
+  - ok / warn / info appear only as the small status square, next to its label
   - exception: hardware tags on the About page, ok (primary) and alt (secondary)
 */
 @theme {
   --color-ink: #0a0a0a;
   --color-paper: #ffffff;
   --color-panel: #f4f4f5;
-  --color-panel-hover: #ebebed;
   --color-line: #d4d4d8;
   --color-muted: #52525b;
-  --color-dim: #a1a1aa;
+  --color-dim: #71717a;
   --color-accent: #1d4ed8;
   --color-ok: #2f7d57;
   --color-warn: #c08a2e;
@@ -26,4 +25,13 @@
 
   /* Square corners everywhere. */
   --radius-*: initial;
+}
+
+/* Side padding of everything that sits flush in a frame, so text lines up with the title. */
+@utility px-cell {
+  padding-inline: calc(var(--spacing) * 5);
+
+  @variant sm {
+    padding-inline: calc(var(--spacing) * 7);
+  }
 }

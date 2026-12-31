@@ -19,7 +19,7 @@ const { current } = Astro.props;
             'block border px-3 py-1.5 transition-colors',
             id === current
               ? 'border-ink bg-ink font-semibold text-paper'
-              : 'border-line text-muted hover:border-ink hover:text-ink',
+              : 'border-ink hover:bg-panel',
           ]}
         >
           {tab.label}

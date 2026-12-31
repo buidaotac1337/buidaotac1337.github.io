@@ -56,7 +56,7 @@ const hasAside = headings.some((h) => h.depth === 2) || series.length > 1;
   )}
 
   {hasAside && (
-    <aside slot="aside" class="h-fit space-y-6 border-l border-line pl-5 lg:sticky lg:top-6">
+    <aside slot="aside" class="h-fit space-y-6 border-l border-ink pl-5 lg:sticky lg:top-6">
       <SeriesNav current={note} parts={series} />
       <TableOfContents headings={headings} />
     </aside>

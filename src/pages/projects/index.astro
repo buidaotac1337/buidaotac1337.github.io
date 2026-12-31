@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
+import Frame from '@/components/ui/Frame.astro';
 import ProjectGrid from '@/components/projects/ProjectGrid.astro';
 import { getProjects } from '@/lib/content';
 
@@ -13,5 +14,7 @@ const projects = await getProjects();
     meta={`${projects.length} items`}
     lead="Tools, research prototypes and coursework. Private repositories have a write-up but no source link."
   />
-  <ProjectGrid projects={projects} legend="above" />
+  <Frame>
+    <ProjectGrid projects={projects} />
+  </Frame>
 </BaseLayout>

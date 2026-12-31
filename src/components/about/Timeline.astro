@@ -18,9 +18,14 @@ const { items } = Astro.props;
 const hasPeriod = items.some((it) => it.period);
 ---
 
-<ol class="divide-y divide-line border-y border-line">
+<ol class="divide-y divide-ink">
   {items.map((it) => (
-    <li class:list={['grid gap-1 py-4', hasPeriod && 'sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-6']}>
+    <li
+      class:list={[
+        'grid gap-1 px-cell py-4',
+        hasPeriod && 'sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-6',
+      ]}
+    >
       {hasPeriod && <span class="font-mono text-xs leading-6 text-dim">{it.period}</span>}
       <div>
         <p class="font-semibold">{it.title}</p>

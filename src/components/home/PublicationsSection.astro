@@ -11,9 +11,11 @@ const { index, publications } = Astro.props;
 ---
 
 <SectionFrame index={index} id="publications" title="Publications">
-  <div class="space-y-6">
+  <div class="divide-y divide-ink">
     {publications.map((p) => (
-      <PublicationItem pub={p} />
+      <div class="px-cell py-5">
+        <PublicationItem pub={p} />
+      </div>
     ))}
   </div>
 </SectionFrame>
