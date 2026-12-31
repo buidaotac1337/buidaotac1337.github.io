@@ -462,8 +462,9 @@ hardware:
         href: https://www.arctic.de/en/S4028-15K/ACFAN00264A
       - name: Jonsbo HF3-120
         favourite: true
+        note: '4,000 rpm version, 30 mm thick, 11.82 mmH₂O'
         status: secondary
-        href: https://www.jonsbo.com/en/products/HF3-120B.html
+        href: https://www.jonsbo.com/en/products/HF3-120HB.html
       - name: DeepCool FT12 Slim
         note: 120 mm, 15 mm thin
         status: owned
