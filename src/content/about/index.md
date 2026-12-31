@@ -147,6 +147,8 @@ pcs:
           - 'Mouse: ATK X1 Pro Max'
           - 'Mousepad: ATK X83 XSoft'
           - 'Headset: HyperX Cloud II'
+          - 'Speaker: Genius SoundBar 100'
+          - 'Monitor arms: 2 × Human Motion T6 Pro'
   - title: Lab rig
     parts:
       - { label: Case, value: TENOL open-air frame }
@@ -186,7 +188,7 @@ laptops:
       - name: Acer Aspire E1-431
         note: Intel Pentium, 14-inch
         href: https://www.manualslib.com/manual/440293/Acer-Aspire-E1-431.html
-# Per item: name, optional note, optional status (primary | secondary | owned | past), optional href. Empty groups are hidden.
+# Per item: name, optional note, optional status (primary | secondary | owned | past), optional href, `favourite: true` for a star. Empty groups are hidden.
 hardware:
   - group: Mainboard
     items:
@@ -194,6 +196,7 @@ hardware:
         status: primary
         href: https://press.asus.com/news/press-releases/asus-intel-z890-b860-rog-strix-tuf-prime-motherboards/
       - name: ASRock Z690 Taichi Razer Edition
+        favourite: true
         note: second one; sold the first, then bought it again
         status: secondary
         href: https://www.asrock.com/mb/Intel/Z690%20Taichi%20Razer%20Edition/
@@ -207,6 +210,8 @@ hardware:
         note: OEM dual-socket board, E-ATX, 8 × DDR3, green RAM slots
         status: past
       - name: NZXT N7 Z790
+        favourite: true
+        note: white
         status: past
         href: https://support.nzxt.com/hc/en-us/articles/37693799549211-N7-Z790-Specs
       - name: Gigabyte B560M DS3H
@@ -221,16 +226,20 @@ hardware:
   - group: CPU
     items:
       - name: Intel Core Ultra 7 270K Plus
+        favourite: true
         status: primary
         href: https://www.intel.com/content/www/us/en/products/sku/245692/intel-core-ultra-7-processor-270k-plus-36m-cache-up-to-5-50-ghz/specifications.html
       - name: Intel Core i5-12600
+        favourite: true
         note: early unit with AVX-512
         status: secondary
         href: https://www.intel.com/content/www/us/en/products/sku/96149/intel-core-i512600-processor-18m-cache-up-to-4-80-ghz/specifications.html
       - name: AMD Ryzen 7 9700X
+        favourite: true
         status: owned
         href: https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9700x.html
       - name: Intel Core i9-14900KF
+        favourite: true
         status: past
         href: https://www.intel.com/content/www/us/en/products/sku/236787/intel-core-i9-processor-14900kf-36m-cache-up-to-6-00-ghz/specifications.html
       - name: Intel Core i5-14400
@@ -263,10 +272,12 @@ hardware:
         status: secondary
         href: https://www.kingmax.com/en/sys-pd/51.html
       - name: TeamGroup T-Create Expert DDR5
+        favourite: true
         note: two 2 × 16 GB kits, 6400 CL40 and 6000 CL42
         status: past
         href: https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/expert/spec-sheet/expert-en.pdf
       - name: G.Skill Trident Z RGB DDR4-3600 CL18
+        favourite: true
         note: 2 × 16 GB, F4-3600C18D-32GTZR
         status: past
         href: https://www.gskill.com/product/165/166/1562823993/F4-3600C18D-32GTZR
@@ -302,6 +313,7 @@ hardware:
         status: past
         href: https://inno3d.com/product/inno3d-geforce-rtx-5070-twin-x2-oc-white
       - name: INNO3D GeForce RTX 4070 SUPER X3 OC
+        favourite: true
         status: past
         href: https://www.inno3d.com/product/inno3d-geforce-rtx-4070-super-x3-oc
       - name: AMD Radeon R7 430
@@ -311,14 +323,17 @@ hardware:
   - group: SSD
     items:
       - name: WD_BLACK SN850X
+        favourite: true
         note: 2 TB
         status: primary
         href: https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn850x-nvme-ssd?sku=WDS200T2X0E-00BCA0
       - name: Samsung PM9E1
+        favourite: true
         note: 1 TB, OEM
         status: primary
         href: https://semiconductor.samsung.com/ssd/pc-ssd/pm9e1/
       - name: WD_BLACK SN850X
+        favourite: true
         note: 2 TB, another one
         status: secondary
         href: https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn850x-nvme-ssd?sku=WDS200T2X0E-00BCA0
@@ -377,6 +392,7 @@ hardware:
   - group: Cooler
     items:
       - name: ARCTIC Liquid Freezer III Pro 420
+        favourite: true
         note: black, no ARGB
         status: primary
         href: https://www.arctic.de/en/Liquid-Freezer-III-Pro-420/ACFRE00181A
@@ -391,6 +407,7 @@ hardware:
         status: past
         href: https://www.arctic.de/en/Liquid-Freezer-III-Pro-360/ACFRE00180A
       - name: Noctua NH-D15
+        favourite: true
         status: past
         href: https://www.noctua.at/en/products/nh-d15
       - name: ID-COOLING FROZN A720
@@ -414,16 +431,20 @@ hardware:
   - group: Fans
     items:
       - name: Phanteks T30-140
+        favourite: true
         note: also replacing the stock fans on the ARCTIC 420
         status: primary
         href: https://phanteks.com/product/t30-140/
       - name: Phanteks T30-120
+        favourite: true
         status: primary
         href: https://phanteks.com/product/t30-120/
       - name: Noctua NF-F12 industrialPPC-3000
+        favourite: true
         status: owned
         href: https://www.noctua.at/en/products/nf-f12-industrialppc-3000-pwm
       - name: Noctua NF-A14 industrialPPC-3000
+        favourite: true
         status: owned
         href: https://www.noctua.at/en/products/nf-a14-industrialppc-3000-pwm
       - name: Noctua NF-A4x20
@@ -440,6 +461,7 @@ hardware:
         status: owned
         href: https://www.arctic.de/en/S4028-15K/ACFAN00264A
       - name: Jonsbo HF3-120
+        favourite: true
         status: secondary
         href: https://www.jonsbo.com/en/products/HF3-120B.html
       - name: DeepCool FT12 Slim
@@ -525,6 +547,7 @@ hardware:
         status: primary
         href: https://www.keychron.com/products/keychron-k3-he-wireless-magnetic-switch-custom-keyboard
       - name: Lofree Flow Lite
+        favourite: true
         note: grey, Specter switches (linear)
         status: owned
         href: https://www.lofree.co/products/flow-lite84-mechanical-keyboard
@@ -555,7 +578,6 @@ hardware:
   - group: Mouse bungee
     items:
       - name: Budget mouse bungee
-        note: 'about 200,000 VND'
         status: past
   - group: Mousepad
     items:
@@ -593,4 +615,16 @@ hardware:
         note: black
         status: owned
         href: https://www.hp.com/us-en/shop/pdp/hyperx-cloud-earbuds-iii-black
+  - group: Speaker
+    items:
+      - name: Genius SoundBar 100
+        note: black
+        status: primary
+        href: https://www.phucanh.vn/loa-genius-soundbar-100-usb-mau-den.html
+  - group: Monitor arm
+    items:
+      - name: Human Motion T6 Pro
+        note: × 2
+        status: primary
+        href: https://www.thegioididong.com/gia-treo-man-hinh/gia-treo-man-hinh-human-motion-t6-pro
 ---

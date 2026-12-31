@@ -95,6 +95,8 @@ export const aboutSchema = z.object({
               note: z.string().optional(),
               /** primary / secondary: in that PC now. owned: have it. past: gone. */
               status: z.enum(['primary', 'secondary', 'owned', 'past']).optional(),
+              /** Shows a small black star after the name. */
+              favourite: z.boolean().default(false),
               href: link,
             }),
           )

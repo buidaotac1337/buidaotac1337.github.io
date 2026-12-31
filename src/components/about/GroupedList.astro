@@ -6,8 +6,11 @@ import Label from '@/components/ui/Label.astro';
 import TextLink from '@/components/ui/TextLink.astro';
 import type { About } from '@/lib/content';
 
+type Group = About['data']['hardware'][number];
+type Item = Group['items'][number];
+
 interface Props {
-  groups: About['data']['hardware'];
+  groups: (Omit<Group, 'items'> & { items: (Omit<Item, 'favourite'> & Partial<Item>)[] })[];
 }
 const groups = Astro.props.groups.filter((g) => g.items.length > 0);
 
@@ -34,6 +37,14 @@ const TONE = { primary: 'green', secondary: 'orange', owned: 'ink', past: 'quiet
                     it.name
                   )}
                 </span>
+                {it.favourite && (
+                  <>
+                    <sup class="ml-0.5 text-xs leading-none" title="Favourite" aria-hidden="true">
+                      ★
+                    </sup>
+                    <span class="sr-only">(favourite)</span>
+                  </>
+                )}
                 {it.note && <span class="text-sm text-muted"> · {it.note}</span>}
               </span>
               {it.status && <Badge tone={TONE[it.status]}>{it.status}</Badge>}
