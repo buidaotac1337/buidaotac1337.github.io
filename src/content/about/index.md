@@ -172,6 +172,9 @@ laptops:
       - name: Dell Inspiron 15 7577
         note: i7-7700HQ, 16 GB, GTX 1060 Max-Q, 512 GB SSD and 1 TB HDD
         href: https://www.notebookcheck.net/Dell-Inspiron-15-7000-7577-i7-7700HQ-GTX-1060-Max-Q-4K-UHD-Laptop-Review.282650.0.html
+      - name: Acer Aspire E1-431
+        note: Intel Pentium, 14-inch
+        href: https://www.manualslib.com/manual/440293/Acer-Aspire-E1-431.html
 # Per item: name, optional note, optional status (primary | secondary | owned | past), optional href. Empty groups are hidden.
 hardware:
   - group: Mainboard
@@ -189,8 +192,8 @@ hardware:
       - name: ASRock B760M Pro RS/D4
         status: past
         href: https://www.asrock.com/MB/Intel/B760M%20Pro%20RSD4/
-      - name: Dual-socket X99 board
-        note: OEM, DDR3, green RAM slots
+      - name: X99-2D3
+        note: OEM dual-socket board, E-ATX, 8 × DDR3, green RAM slots
         status: past
       - name: NZXT N7 Z790
         status: past
@@ -219,6 +222,9 @@ hardware:
       - name: Intel Core i9-14900KF
         status: past
         href: https://www.intel.com/content/www/us/en/products/sku/236787/intel-core-i9-processor-14900kf-36m-cache-up-to-6-00-ghz/specifications.html
+      - name: Intel Core i5-14400
+        status: past
+        href: https://www.intel.com/content/www/us/en/products/sku/236788/intel-core-i5-processor-14400-20m-cache-up-to-4-70-ghz/specifications.html
       - name: Intel Core i5-13400F
         status: past
         href: https://www.intel.com/content/www/us/en/products/sku/230501/intel-core-i513400f-processor-20m-cache-up-to-4-60-ghz/specifications.html
@@ -309,6 +315,10 @@ hardware:
         note: 1 TB, in the Latitude 5521
         status: owned
         href: https://apac.kioxia.com/en-apac/personal/ssd/exceria-g3.html
+      - name: WD Green SN350
+        note: around 250 GB, PCIe 3.0
+        status: past
+        href: https://www.sandisk.com/products/ssd/internal-ssd/wd-green-sn350-nvme-ssd
   - group: PSU
     items:
       - name: Super Flower Leadex III 1300W
