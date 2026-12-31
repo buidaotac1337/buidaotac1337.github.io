@@ -124,29 +124,40 @@ food:
       - { name: Bạc xỉu đá, note: 'iced coffee with more milk than coffee' }
       - { name: Cacao đá, note: iced cocoa }
       - { name: Trà xí muội, note: salted plum tea }
-# The PC in use now. Keep it in step with the `primary` tags below.
-currentPc:
-  title: Current primary PC
-  parts:
-    - { label: Case, value: Antec FLUX PRO }
-    - { label: Mainboard, value: ASUS TUF Gaming Z890 }
-    - { label: CPU, value: Intel Core Ultra 7 270K Plus }
-    - { label: RAM, value: 'Corsair Vengeance DDR5-6000 CL30, 2 × 32 GB' }
-    - { label: GPU, value: ASUS Prime Radeon RX 9060 XT }
-    - { label: SSD, value: 'WD_BLACK SN850X 2 TB, Samsung PM9E1 1 TB (OEM)' }
-    - { label: PSU, value: Super Flower Leadex III 1300W }
-    - { label: Cooler, value: 'ARCTIC Liquid Freezer III Pro 420, top-mounted' }
-    - label: Fans
-      value:
-        - 'Top: 3 × Phanteks T30-140, on the radiator'
-        - 'Front: 3 × Phanteks T30-140'
-        - 'PSU shroud: 3 × Phanteks T30-120'
-    - label: Gear
-      value:
-        - 'Keyboard: Keychron K3 HE'
-        - 'Mouse: ATK X1 Pro Max'
-        - 'Mousepad: ATK X83 XSoft'
-        - 'Headset: HyperX Cloud II'
+# PCs in use now, one frame each. Keep them in step with the tags below: primary = first PC, secondary = Lab rig.
+pcs:
+  - title: Current primary PC
+    parts:
+      - { label: Case, value: Antec FLUX PRO }
+      - { label: Mainboard, value: ASUS TUF Gaming Z890 }
+      - { label: CPU, value: Intel Core Ultra 7 270K Plus }
+      - { label: RAM, value: 'Corsair Vengeance DDR5-6000 CL30, 2 × 32 GB' }
+      - { label: GPU, value: ASUS Prime Radeon RX 9060 XT }
+      - { label: SSD, value: 'WD_BLACK SN850X 2 TB, Samsung PM9E1 1 TB (OEM)' }
+      - { label: PSU, value: Super Flower Leadex III 1300W }
+      - { label: Cooler, value: 'ARCTIC Liquid Freezer III Pro 420, top-mounted' }
+      - label: Fans
+        value:
+          - 'Top: 3 × Phanteks T30-140, on the radiator'
+          - 'Front: 3 × Phanteks T30-140'
+          - 'PSU shroud: 3 × Phanteks T30-120'
+      - label: Gear
+        value:
+          - 'Keyboard: Keychron K3 HE'
+          - 'Mouse: ATK X1 Pro Max'
+          - 'Mousepad: ATK X83 XSoft'
+          - 'Headset: HyperX Cloud II'
+  - title: Lab rig
+    parts:
+      - { label: Case, value: TENOL open-air frame }
+      - { label: Mainboard, value: ASRock Z690 Taichi Razer Edition }
+      - { label: CPU, value: Intel Core i5-12600 }
+      - { label: RAM, value: 'KINGMAX DDR5-4800, 2 × 16 GB' }
+      - { label: GPU, value: Sparkle Arc A770 ROC OC }
+      - { label: SSD, value: WD_BLACK SN850X 2 TB }
+      - { label: PSU, value: Cooler Master Elite Gold 1000 }
+      - { label: Cooler, value: ID-COOLING IS-77-XT }
+      - { label: Fans, value: 3 × Jonsbo HF3-120 }
 collection:
   - group: CPU
     items:
@@ -403,11 +414,10 @@ hardware:
   - group: Fans
     items:
       - name: Phanteks T30-140
-        note: × 6, three of them replacing the stock fans on the ARCTIC 420
+        note: also replacing the stock fans on the ARCTIC 420
         status: primary
         href: https://phanteks.com/product/t30-140/
       - name: Phanteks T30-120
-        note: × 3
         status: primary
         href: https://phanteks.com/product/t30-120/
       - name: Noctua NF-F12 industrialPPC-3000
@@ -430,7 +440,7 @@ hardware:
         status: owned
         href: https://www.arctic.de/en/S4028-15K/ACFAN00264A
       - name: Jonsbo HF3-120
-        status: owned
+        status: secondary
         href: https://www.jonsbo.com/en/products/HF3-120B.html
       - name: DeepCool FT12 Slim
         note: 120 mm, 15 mm thin

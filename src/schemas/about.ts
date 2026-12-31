@@ -67,16 +67,18 @@ export const aboutSchema = z.object({
       }),
     )
     .default([]),
-  /** The PC in use now, shown above the hardware list. Leave out to hide it. */
-  currentPc: z
-    .object({
-      title: z.string(),
-      /** `value` is one line of text, or a list shown one per line. */
-      parts: z.array(
-        z.object({ label: z.string(), value: z.union([z.string(), z.array(z.string()).min(1)]) }),
-      ),
-    })
-    .optional(),
+  /** PCs in use now, one frame each, shown above the hardware list. */
+  pcs: z
+    .array(
+      z.object({
+        title: z.string(),
+        /** `value` is one line of text, or a list shown one per line. */
+        parts: z.array(
+          z.object({ label: z.string(), value: z.union([z.string(), z.array(z.string()).min(1)]) }),
+        ),
+      }),
+    )
+    .default([]),
   /** Pieces worth showing off, grouped by type. */
   collection: linkedGroups,
   /** Laptops, grouped into current and past. Specs go in the note. */

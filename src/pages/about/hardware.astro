@@ -1,16 +1,16 @@
 ---
-// "Who am I", hardware tab: the PC in use now, collection, laptops, then every PC part.
+// "Who am I", hardware tab: the PCs in use now, collection, laptops, then every PC part.
 import AboutLayout from '@/layouts/AboutLayout.astro';
 import SectionFrame from '@/components/ui/SectionFrame.astro';
-import CurrentPc from '@/components/about/CurrentPc.astro';
+import PcParts from '@/components/about/PcParts.astro';
 import GroupedList from '@/components/about/GroupedList.astro';
 import { getAbout } from '@/lib/content';
 
-const { currentPc, collection, laptops, hardware } = (await getAbout()).data;
+const { pcs, collection, laptops, hardware } = (await getAbout()).data;
 
 // Numbered frames; missing ones are skipped.
 const ids = [
-  currentPc && 'current',
+  ...pcs.map((pc) => pc.title),
   collection.length > 0 && 'collection',
   laptops.length > 0 && 'laptops',
   'parts',
@@ -20,11 +20,11 @@ const indexOf = (id: string) => ids.indexOf(id) + 1;
 
 <AboutLayout tab="hardware">
   <div class="space-y-6">
-    {currentPc && (
-      <SectionFrame index={indexOf('current')} id="current" title={currentPc.title}>
-        <CurrentPc parts={currentPc.parts} />
+    {pcs.map((pc) => (
+      <SectionFrame index={indexOf(pc.title)} title={pc.title}>
+        <PcParts parts={pc.parts} />
       </SectionFrame>
-    )}
+    ))}
     {collection.length > 0 && (
       <SectionFrame index={indexOf('collection')} id="collection" title="Collection">
         <GroupedList groups={collection} />

@@ -33,7 +33,7 @@ src/
     projects/      ProjectCard, ProjectGrid, ProjectFacts, StatusDot
     publications/  PublicationItem
     notes/         NoteList, TagList, TableOfContents, SeriesNav
-    about/         FactList, Timeline, AboutTabs, SkillGroups, RankedList, CurrentPc, GroupedList
+    about/         FactList, Timeline, AboutTabs, SkillGroups, RankedList, PcParts, GroupedList
   layouts/         BaseLayout (every page), ArticleLayout (detail pages), AboutLayout ("Who am I" tabs)
   pages/           routes: fetch data, compose components, little markup
   styles/          global.css (entry) → tokens.css, base.css, prose.css
@@ -45,7 +45,7 @@ Imports use the `@/` alias for `src/`, e.g. `import Chip from '@/components/ui/C
 
 | I want to…                           | Edit                                                                                                                                                                             |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Edit the "Who am I" page             | `src/content/about/index.md` (facts, current interests, experience, education, skills, hobbies, food, current PC, collection, laptops, hardware in frontmatter; bio in the body) |
+| Edit the "Who am I" page             | `src/content/about/index.md` (facts, current interests, experience, education, skills, hobbies, food, PCs in use, collection, laptops, hardware in frontmatter; bio in the body) |
 | Change name, intro, contact          | `src/config/site.ts`                                                                                                                                                             |
 | Add a project / paper / note         | New `.md` file in `src/content/<collection>/`                                                                                                                                    |
 | Add a field to projects              | `src/schemas/project.ts`, then use it in `components/projects/`                                                                                                                  |
