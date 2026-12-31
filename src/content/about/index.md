@@ -482,6 +482,10 @@ hardware:
         favourite: true
         status: past
         href: https://www.noctua.at/en/products/nh-d15
+      - name: DeepCool AK700 DIGITAL NYX
+        note: single tower with a digital display
+        status: past
+        href: https://global.deepcool.com/products/Cooling/cpuaircoolers/AK700-DIGITAL-NYX-AI-Dynamic-Adjustment-CPU-Cooler-with-Digital-Display/2025/21815.shtml
       - name: ID-COOLING FROZN A720
         status: past
         href: https://www.idcooling.com/product/detail?id=441&name=FROZN+A720+BLACK
